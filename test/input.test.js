@@ -12,7 +12,7 @@ test('touch cancellation does not drop; release uses the correct finger and posi
   const handlers = new Map();
   globalThis.cc = {
     _RF: { push() {}, pop() {} },
-    _decorator: { ccclass: klass => klass, property: () => () => {} },
+    _decorator: { ccclass: klass => klass, property: (...args) => args.length >= 2 ? undefined : () => {} },
     Component: function () {},
     Node: { EventType: { TOUCH_START: 'start', TOUCH_MOVE: 'move', TOUCH_END: 'end', TOUCH_CANCEL: 'cancel' } },
     PhysicsCircleCollider: 'collider', RigidBody: 'body', RigidBodyType: { Dynamic: 'dynamic' },
