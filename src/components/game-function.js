@@ -111,6 +111,16 @@ export function registerGameFunction(e, t, n) {
           }).call(function () {
             t.targetFruit = n
           }).start()
+        }, t.prototype.rerollFruit = function (random = Math.random) {
+          const fruit = this.targetFruit;
+          if (!a.default.GameUpdateCtrl || !a.default.playerTouch || this.endOne ||
+              !fruit || !cc.isValid(fruit, true) || fruit.parent !== this.lineNode) return false;
+          // Clear the target before spawning so rapid taps cannot create duplicate fruits.
+          this.targetFruit = null;
+          fruit.active = false;
+          fruit.destroy();
+          this.createOneFruit(Math.floor(random() * 6));
+          return true;
         }, t.prototype.createLevelUpFruit = function (e, t) {
           var o = cc.instantiate(this.fruitPre);
           o.parent = this.fruitNode, o.getComponent(cc.Sprite).spriteFrame = d.default.Instance.fruit[e], o.children[0].getComponent(cc.Sprite).spriteFrame = d.default.Instance.fruit[e], o.getComponent("fruitData").fruitNumber = e, o.position = t, o.scale = 0, o.getComponent(cc.RigidBody).linearVelocity = cc.v2(0, -100), o.getComponent(cc.PhysicsCircleCollider).radius = o.height / 2, o.getComponent(cc.PhysicsCircleCollider).apply(), cc.tween(o).to(.5, {

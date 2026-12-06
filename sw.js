@@ -1,5 +1,5 @@
 /* Versioned offline snapshot. Bump VERSION when changing any game asset. */
-const VERSION = '20261206.11';
+const VERSION = '20261206.12';
 const PREFIX = 'daxigua:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL(self.registration.scope);

@@ -2491,6 +2491,14 @@
             {
               "__uuid__": "d0cbfgUeJBu6n4xGbetPPe"
             }
+          ],
+          "rerollFrames": [
+            {
+              "__uuid__": "8bEQhVsqdIHb1u9XKoOwL+"
+            },
+            {
+              "__uuid__": "40UZ49JRRHWYJHJtZTV6vr"
+            }
           ]
         },
         {
@@ -3966,7 +3974,7 @@
     },
     {
       "__type__": "cc.Node",
-      "_name": "adsButton",
+      "_name": "rerollButton",
       "_parent": {
         "__id__": 29
       },
@@ -3984,7 +3992,16 @@
           "_normalMaterial": {
             "__uuid__": "ecpdLyjvZBwrvm+cedCcQy"
           },
-          "clickEvents": [],
+          "clickEvents": [
+            {
+              "__type__": "cc.ClickEvent",
+              "target": {
+                "__id__": 36
+              },
+              "_componentId": "47901xGYuJBULv7U12/mbpk",
+              "handler": "onReroll"
+            }
+          ],
           "_N$transition": 3,
           "transition": 3,
           "_N$target": {
@@ -4013,7 +4030,7 @@
           1
         ]
       },
-      "_active": false
+      "_active": true
     },
     {
       "__type__": "cc.Node",
@@ -4123,6 +4140,9 @@
           },
           "congratulation": {
             "__id__": 60
+          },
+          "rerollButton": {
+            "__id__": 34
           }
         }
       ],

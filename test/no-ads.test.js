@@ -13,7 +13,7 @@ test('startup and restart are independent of advertising services', () => {
 test('advertising nodes are inactive and their click events are disconnected', () => {
   const packed = JSON.parse(readFileSync('res/import/02/02de6eebb.json', 'utf8'));
   const nodes = packed.flat().filter(value => value?.__type__ === 'cc.Node');
-  for (const name of ['adsButton', 'adsButton2', 'moreGameBtn', 'bannerButton']) {
+  for (const name of ['adsButton2', 'moreGameBtn', 'bannerButton']) {
     const node = nodes.find(value => value._name === name);
     assert.ok(node, name);
     assert.equal(node._active, false);
@@ -22,4 +22,11 @@ test('advertising nodes are inactive and their click events are disconnected', (
     }
   }
   assert.doesNotMatch(readFileSync('src/engine/settings.js', 'utf8'), /LinkIconSpr/);
+});
+
+test('the restored chest has only a local reroll handler', () => {
+  const packed = JSON.parse(readFileSync('res/import/02/02de6eebb.json', 'utf8'));
+  const chest = packed.flat().find(value => value?._name === 'rerollButton');
+  assert.equal(chest._active, true);
+  assert.deepEqual(chest._components.find(value => value.__type__ === 'cc.Button').clickEvents.map(event => event.handler), ['onReroll']);
 });

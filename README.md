@@ -79,3 +79,5 @@ The game loads the local Creator scene directly and restarts locally, without ad
 ## iOS standalone viewport
 
 The game uses the default iOS status bar style instead of black-translucent, keeps top/side safe-area insets for the playable canvas and fills exposed bottom space with the scene floor color. Loading uses a white document background until the scene is ready. Standalone apps use 100vh rather than 100dvh; ordinary browser tabs keep dynamic sizing. Creator's legacy viewport-meta adjustment is disabled to preserve the HTML viewport declaration. Previously installed iOS apps may retain their original status bar configuration until reinstalled.
+
+The gameplay chest has been restored as an offline fruit reroll, with its original six-tier random range. Its node, handler and sprite fields are named for gameplay rather than advertising. No promotional service was restored.

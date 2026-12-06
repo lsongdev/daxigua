@@ -1,8 +1,8 @@
-import { registerGameFunction } from '../components/game-function.js?v=20261206.9';
+import { registerGameFunction } from '../components/game-function.js?v=20261206.12';
 import { registerFruitData } from '../components/fruit-data.js?v=20261206.9';
 import { registerAudioManager } from '../components/audio-manager.js';
 import { registerPoolManager } from '../components/pool-manager.js';
-import { registerDynamicLoad } from '../components/dynamic-load.js';
+import { registerDynamicLoad } from '../components/dynamic-load.js?v=20261206.12';
 import { registerSpriteManager } from '../components/sprite-manager.js';
 import { gameConfig, PlayerInfo } from '../game/state.js';
 import { registerDataManager } from '../components/data-manager.js';
@@ -951,6 +951,8 @@ window.__require = function e(t, n, o) {
     var a = e("../common/PlayerInfo"),
       i = e("./EffectCenter"),
       r = e("./AudioManager"),
+      game = e("./GameFunction"),
+      resources = e("../common/DynamicLoad"),
       s = e("./DataManager"),
       d = cc._decorator,
       p = d.ccclass,
@@ -958,18 +960,30 @@ window.__require = function e(t, n, o) {
       h = function (e) {
         function t() {
           var t = null !== e && e.apply(this, arguments) || this;
-          return t.mainCamera = null, t.bgLayer = null, t.scoreLabel = null, t.scorePanel = null, t.guidePanel = null, t.injuredPanel = null, t.levelPanel = null, t.levelProgress = null, t.heartPanel = null, t.congratulation = null, t.player = null, t.basicsScore = 300, t.currentScore = 0, t.targetScore = 0, t.scoreChangeValue = 0, t.isScoreChange = !1, t.lerpCtrl = !1, t.relerpCtrl = !1, t.level = 1, t.nowYQ = 0, t.passlevelYQ = 1, t.congratulationTime = 0, t
+          return t.mainCamera = null, t.bgLayer = null, t.scoreLabel = null, t.scorePanel = null, t.guidePanel = null, t.injuredPanel = null, t.levelPanel = null, t.levelProgress = null, t.heartPanel = null, t.congratulation = null, t.rerollButton = null, t.player = null, t.basicsScore = 300, t.currentScore = 0, t.targetScore = 0, t.scoreChangeValue = 0, t.isScoreChange = !1, t.lerpCtrl = !1, t.relerpCtrl = !1, t.level = 1, t.nowYQ = 0, t.passlevelYQ = 1, t.congratulationTime = 0, t
         }
         var n;
         return o(t, e), n = t, t.prototype.onLoad = function () {
           null != n.Instance && n.Instance.destroy(), n.Instance = this
         }, t.prototype.start = function () {
+          this.startRerollAnimation();
           this.ShowScorePanel(), s.default.Instance.GetLevel() % 5 == 1 ? (this.passlevelYQ = .12,
             this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 2 ? (this.passlevelYQ = .31,
               this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 3 ? (this.passlevelYQ = .51,
                 this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 4 ? (this.passlevelYQ = .71,
                   this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 0 && (this.passlevelYQ = 1,
                     this.lerpCtrl = !0)
+        }, t.prototype.startRerollAnimation = function () {
+          const icon = this.rerollButton?.children[0]?.getComponent(cc.Sprite);
+          const frames = resources.default.Instance?.rerollFrames;
+          if (!icon || !frames || frames.length < 2) return;
+          cc.tween(icon.node).call(() => { icon.spriteFrame = frames[0]; })
+            .delay(.5).call(() => { icon.spriteFrame = frames[1]; })
+            .delay(.5).union().repeatForever().start();
+        }, t.prototype.onReroll = function () {
+          const input = cc.find("Canvas/inputNode")?.getComponent("InputController");
+          if (input && input.activeTouch !== null) return;
+          game.default.Instance?.rerollFruit();
         }, t.prototype.update = function (e) {
           this.UpdateScoreLabel(e),
             this.lerpCtrl && this.lerpNumFunc(this.passlevelYQ),
@@ -1040,14 +1054,16 @@ window.__require = function e(t, n, o) {
           }))), this.scheduleOnce(function () {
             e.player.getComponent(cc.PolygonCollider).enabled = !0
           }, 1)
-        }, t.Instance = null, c([f(cc.Node)], t.prototype, "mainCamera", void 0), c([f(cc.Node)], t.prototype, "bgLayer", void 0), c([f(cc.Label)], t.prototype, "scoreLabel", void 0), c([f(cc.Node)], t.prototype, "scorePanel", void 0), c([f(cc.Node)], t.prototype, "guidePanel", void 0), c([f(cc.Node)], t.prototype, "injuredPanel", void 0), c([f(cc.Node)], t.prototype, "levelPanel", void 0), c([f(cc.Node)], t.prototype, "levelProgress", void 0), c([f(cc.Node)], t.prototype, "heartPanel", void 0), c([f(cc.Node)], t.prototype, "congratulation", void 0), c([f(cc.Node)], t.prototype, "player", void 0), t = n = c([p], t)
+        }, t.Instance = null, c([f(cc.Node)], t.prototype, "mainCamera", void 0), c([f(cc.Node)], t.prototype, "bgLayer", void 0), c([f(cc.Label)], t.prototype, "scoreLabel", void 0), c([f(cc.Node)], t.prototype, "scorePanel", void 0), c([f(cc.Node)], t.prototype, "guidePanel", void 0), c([f(cc.Node)], t.prototype, "injuredPanel", void 0), c([f(cc.Node)], t.prototype, "levelPanel", void 0), c([f(cc.Node)], t.prototype, "levelProgress", void 0), c([f(cc.Node)], t.prototype, "heartPanel", void 0), c([f(cc.Node)], t.prototype, "congratulation", void 0), c([f(cc.Node)], t.prototype, "rerollButton", void 0), c([f(cc.Node)], t.prototype, "player", void 0), t = n = c([p], t)
       }(cc.Component);
     n.default = h, cc._RF.pop()
   }, {
     "../common/PlayerInfo": "PlayerInfo",
     "./AudioManager": "AudioManager",
     "./DataManager": "DataManager",
-    "./EffectCenter": "EffectCenter"
+    "./EffectCenter": "EffectCenter",
+    "./GameFunction": "GameFunction",
+    "../common/DynamicLoad": "DynamicLoad"
   }],
   PlayerInfo: [function (require, module, exports) {
     cc._RF.push(module, "ea489dPDU9OZYOr2dE1HqB7", "PlayerInfo");
