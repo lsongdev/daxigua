@@ -1,7 +1,9 @@
 import rawSettings from './engine/settings.js';
 import { normalizeSettings } from './engine/normalize-settings.js';
 import { createLoadingView } from './ui/loading.js';
-import { registerLegacyProject } from './legacy/project.js?v=20261206.5';
+import { registerLegacyProject } from './legacy/project.js?v=20261206.6';
+
+import { registerPWA } from './pwa.js';
 
 function loadScript(url) {
   return new Promise((resolve, reject) => {
@@ -61,6 +63,7 @@ async function boot() {
         cc.director.once(cc.Director.EVENT_AFTER_SCENE_LAUNCH, () => {
           cc.loader.onProgress = null;
           loading.ready();
+          registerPWA();
         });
       }
       if (cc.sys.isMobile) {

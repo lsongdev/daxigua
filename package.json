@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "find src -name '*.js' -exec node --check {} \\;"
+    "check": "node scripts/check.mjs"
   }
 }
