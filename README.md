@@ -67,3 +67,7 @@ The service worker precaches all runtime scripts and existing game assets. After
 ### Full-bleed mobile appearance
 
 The page background extends the game's yellow sky and brown floor into the iOS safe areas and any spare vertical space. Desktop retains a centered 480px maximum game column. The Cocos frame, serialized scene and collision geometry are not stretched or changed. The iOS translucent status bar remains controlled by the operating system.
+
+## Core gameplay migration
+
+`GameFunction` and `fruitData` now have separate ESM registration adapters. Their scene UUIDs, serialized fields, physics settings and fruit tiers remain unchanged. The round-end cascade snapshots fruit nodes and uses the scene component scheduler rather than raw timers. A pairwise merge reservation prevents overlapping physics contacts from consuming the same fruit twice; the final watermelon animation no longer re-enables input after a round has ended. The existing particle animations keep their timing, with per-node callback capture corrected.

@@ -1,5 +1,5 @@
 /* Versioned offline snapshot. Bump VERSION when changing any game asset. */
-const VERSION = '20261206.8';
+const VERSION = '20261206.9';
 const PREFIX = 'daxigua:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL(self.registration.scope);
@@ -58,6 +58,8 @@ const FILES = [
   "src/components/audio-manager.js",
   "src/components/data-manager.js",
   "src/components/dynamic-load.js",
+  "src/components/fruit-data.js",
+  "src/components/game-function.js",
   "src/components/input-controller.js",
   "src/components/pool-manager.js",
   "src/components/sprite-manager.js",

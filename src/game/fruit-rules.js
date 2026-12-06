@@ -21,3 +21,14 @@ export function highestFruitTop(fruits, emptyHeight = -1200) {
 export function touchId(event) {
   return event.getID?.() ?? event.touch?.getID?.() ?? 0;
 }
+
+// Reserve both fruit components before the physics callback starts a merge.
+// A third fruit contacting either one during the animation cannot score twice.
+export function reserveFruitMerge(first, second) {
+  if (!first || !second || first === second || first.merging || second.merging) return false;
+  const level = first.fruitNumber;
+  if (!Number.isInteger(level) || level < 0 || level > 9 || level !== second.fruitNumber) return false;
+  first.merging = true;
+  second.merging = true;
+  return true;
+}

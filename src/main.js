@@ -1,7 +1,7 @@
 import rawSettings from './engine/settings.js';
 import { normalizeSettings } from './engine/normalize-settings.js';
 import { createLoadingView } from './ui/loading.js';
-import { registerLegacyProject } from './legacy/project.js?v=20261206.6';
+import { registerLegacyProject } from './legacy/project.js?v=20261206.9';
 
 import { registerPWA } from './pwa.js';
 
