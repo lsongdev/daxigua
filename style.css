@@ -12,8 +12,7 @@ html {
     overflow: hidden;
     overscroll-behavior: none;
     background-color: #333;
-    /* Extend the scene colors into the iOS status-bar and home-indicator areas.
-       Keep the playable canvas and its safe-area padding unchanged. */
+    /* Match the scene colors behind the edge-to-edge game canvas. */
     background-image: var(--game-backdrop);
     background-position: center;
     background-repeat: no-repeat;
@@ -25,8 +24,8 @@ body {
     height: 100%;
     height: 100dvh;
     margin: 0;
-    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
-             env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    /* The game canvas intentionally extends under the system bars. */
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
