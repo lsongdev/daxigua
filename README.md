@@ -26,3 +26,30 @@ Run `npm test` and `npm run check` with Node.js 22.
 4. Remove unused legacy modules only after checking scene/prefab references and real gameplay.
 
 The repository contains an exported game rather than the original Creator editor project. Do not regenerate UUIDs or rename serialized properties without updating assets. Verify startup, drag/drop, merges, restart, best score and mobile layout in a browser after each component migration.
+
+## Legacy cleanup
+
+Removed 20 unused modules after checking all 11 exported JSON assets for component UUIDs and names, and scanning references in retained modules and extracted components:
+
+- `AniTools`
+- `AutoDestroy`
+- `KnifeCollision`
+- `NewAttribute`
+- `PhysicsParticle`
+- `RenderWater`
+- `RotateAround`
+- `Shake`
+- `Stack`
+- `Toast`
+- `ToolsJs`
+- `WallUpdate`
+- `bfPrefabJs`
+- `peaCannonAI`
+- `resArr`
+- `startGameJs`
+- `startPanel`
+- `wineObsmove`
+- `winerCollision`
+- `gameOverJs`
+
+The effect helpers `AddScore`, `EffectSprite`, `RandomFly` and `SpriteManager` remain because `EffectCenter` references them. `Rocker` and `linkHttpIconJs` remain because serialized assets reference their UUIDs. No serialized assets or engine code were changed. The asset registration test guards against accidentally removing required Creator components in future migrations.
