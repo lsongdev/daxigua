@@ -63,3 +63,44 @@ test('round ending snapshots fruits and schedules once on the owning component',
     delete globalThis.cc;
   }
 });
+
+test('chest rerolls only the available fruit and rejects repeated taps or ended games', () => {
+  const player = { playerTouch: true, GameUpdateCtrl: true };
+  globalThis.cc = {
+    _RF: { push() {}, pop() {} },
+    _decorator: { ccclass: klass => klass, property: (...args) => args.length >= 2 ? undefined : () => {} },
+    Component: function () {},
+    Node: function () {},
+    Prefab: function () {},
+    isValid: node => !!node && !node.destroyed
+  };
+  try {
+    const module = { exports: {} };
+    registerGameFunction.call(module.exports, path => ({ default: path === '../common/PlayerInfo' ? player : {} }), module, module.exports);
+    const game = new module.exports.default();
+    game.lineNode = {};
+    const spawned = [];
+    game.createOneFruit = level => spawned.push(level);
+    const makeFruit = parent => ({ parent, active: true, destroy() { this.destroyed = true; } });
+    const first = makeFruit(game.lineNode);
+    game.targetFruit = first;
+    assert.equal(game.rerollFruit(() => .99), true);
+    assert.equal(first.active, false);
+    assert.equal(first.destroyed, true);
+    assert.equal(game.targetFruit, null);
+    assert.equal(game.rerollFruit(), false);
+    assert.deepEqual(spawned, [5]);
+    const second = makeFruit(game.lineNode);
+    game.targetFruit = second;
+    player.playerTouch = false;
+    assert.equal(game.rerollFruit(), false);
+    player.playerTouch = true;
+    player.GameUpdateCtrl = false;
+    assert.equal(game.rerollFruit(), false);
+    player.GameUpdateCtrl = true;
+    game.endOne = 1;
+    assert.equal(game.rerollFruit(), false);
+    assert.equal(second.active, true);
+    assert.deepEqual(spawned, [5]);
+  } finally { delete globalThis.cc; }
+});
