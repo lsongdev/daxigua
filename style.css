@@ -3,11 +3,21 @@
 }
 
 html {
+    --game-width: 480px;
+    --game-sky: #ffe89d;
+    --game-floor: #7b5438;
+    --game-backdrop: linear-gradient(to bottom, var(--game-sky) 50%, var(--game-floor) 50%);
     width: 100%;
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
-    background: #333;
+    background-color: #333;
+    /* Extend the scene colors into the iOS status-bar and home-indicator areas.
+       Keep the playable canvas and its safe-area padding unchanged. */
+    background-image: var(--game-backdrop);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: min(100%, var(--game-width)) 100%;
 }
 
 body {
@@ -29,12 +39,12 @@ body {
 #canvasDiv {
     position: relative;
     width: 100%;
-    max-width: 480px;
+    max-width: var(--game-width);
     height: 100%;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    background: #fff;
+    background: var(--game-backdrop);
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;

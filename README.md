@@ -63,3 +63,7 @@ AudioManager, PoolManager, DynamicLoad and SpriteManager are independent ESM com
 Open the game over HTTPS (or localhost). On iPhone/iPad, use Safari → Share → Add to Home Screen. On supporting desktop or Android browsers, use Install app or Add to Home screen. The installed game uses standalone display and a dedicated watermelon icon. No account is needed.
 
 The service worker precaches all runtime scripts and existing game assets. After the first successful online session and completion of cache installation, closing and reopening the app allows offline play. New versions activate when old controlled tabs/windows close, rather than interrupting a game. Bump the worker VERSION and update its FILES list when changing runtime files. Service worker registration failures do not prevent online gameplay.
+
+### Full-bleed mobile appearance
+
+The page background extends the game's yellow sky and brown floor into the iOS safe areas and any spare vertical space. Desktop retains a centered 480px maximum game column. The Cocos frame, serialized scene and collision geometry are not stretched or changed. The iOS translucent status bar remains controlled by the operating system.
