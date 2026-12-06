@@ -7,32 +7,49 @@ html {
     --game-sky: #ffe89d;
     --game-floor: #7b5438;
     --game-backdrop: linear-gradient(to bottom, var(--game-sky) 50%, var(--game-floor) 50%);
-    width: 100%;
-    height: 100%;
+    min-height: 100vh;
     overflow: hidden;
     overscroll-behavior: none;
-    background-color: #333;
-    /* Match the scene colors behind the edge-to-edge game canvas. */
-    background-image: var(--game-backdrop);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: min(100%, var(--game-width)) 100%;
+    background-color: #fff;
+}
+
+/* The root background also paints any exposed area beyond the game viewport.
+   Do not use dark letterboxing on narrow mobile screens. */
+html.game-ready {
+    background-color: var(--game-floor);
 }
 
 body {
     width: 100%;
-    height: 100%;
+    height: 100vh;
     height: 100dvh;
     margin: 0;
-    /* The game canvas intentionally extends under the system bars. */
-    padding: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+             0 env(safe-area-inset-left, 0px);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    background-color: #fff;
     color: #888;
     font-family: Helvetica, Verdana, Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* iOS standalone dynamic viewport units can be shorter than the actual screen.
+   Keep normal browser tabs on dvh, but use the stable viewport in installed apps. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+    body {
+        height: 100vh;
+    }
+}
+
+html.game-ready body {
+    background-color: var(--game-floor);
+    background-image: var(--game-backdrop);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: min(100%, var(--game-width)) 100%;
 }
 
 #canvasDiv {
@@ -43,10 +60,20 @@ body {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    background: var(--game-backdrop);
+    background: #fff;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
+}
+
+html.game-ready #canvasDiv {
+    background: var(--game-backdrop);
+}
+
+@media (min-width: 481px) {
+    html, body, html.game-ready, html.game-ready body {
+        background-color: #333;
+    }
 }
 
 #Cocos2dGameContainer {
@@ -79,7 +106,7 @@ canvas:focus:not(:focus-visible) {
     justify-content: center;
     gap: 12px;
     padding: 16px;
-    background: #fff url(./res/singleColor.png) no-repeat center / 100%;
+    background: #fff;
     color: #b66b00;
     text-align: center;
     font-size: 16px;

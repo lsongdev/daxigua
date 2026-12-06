@@ -1,6 +1,6 @@
 import rawSettings from './engine/settings.js';
 import { normalizeSettings } from './engine/normalize-settings.js';
-import { createLoadingView } from './ui/loading.js';
+import { createLoadingView } from './ui/loading.js?v=20261206.11';
 import { registerLegacyProject } from './legacy/project.js?v=20261206.10';
 
 import { registerPWA } from './pwa.js';
@@ -47,6 +47,8 @@ async function boot() {
     try {
       registerLegacyProject();
       cc.loader.downloader._subpackages = settings.subpackages;
+      // Preserve the page's viewport-fit settings; Creator's legacy Safari meta adjustment adds minimal-ui.
+      cc.view.adjustViewportMeta(false);
       cc.view.enableRetina(true);
       cc.view.resizeWithBrowserSize(true);
       if (cc.sys.isBrowser) {

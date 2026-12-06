@@ -24,6 +24,8 @@ export function createLoadingView(doc = document) {
     ready() {
       finished = true;
       clearTimeout(timeout);
+      doc.documentElement.classList.add('game-ready');
+      doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffe89d');
       splash.hidden = true;
     },
     fail(message = '加载失败，请重试') {

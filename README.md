@@ -75,3 +75,7 @@ The page background extends the game's yellow sky and brown floor into the iOS s
 ## Advertising removal
 
 The game loads the local Creator scene directly and restarts locally, without advertising callbacks or legacy score/network endpoints. The promotional chest (which had been repurposed as a random fruit reroll), more-games and banner nodes are inactive and their click handlers removed. Removed the standalone promotional icon prefab and its settings/cache entries. Packed scene node indices and shared sprite atlases are retained to avoid breaking unrelated serialized references. Local high-score persistence and normal watermelon celebration remain intact.
+
+## iOS standalone viewport
+
+The game uses the default iOS status bar style instead of black-translucent, keeps top/side safe-area insets for the playable canvas and fills exposed bottom space with the scene floor color. Loading uses a white document background until the scene is ready. Standalone apps use 100vh rather than 100dvh; ordinary browser tabs keep dynamic sizing. Creator's legacy viewport-meta adjustment is disabled to preserve the HTML viewport declaration. Previously installed iOS apps may retain their original status bar configuration until reinstalled.
