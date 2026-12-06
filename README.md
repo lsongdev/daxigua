@@ -71,3 +71,7 @@ The page background extends the game's yellow sky and brown floor into the iOS s
 ## Core gameplay migration
 
 `GameFunction` and `fruitData` now have separate ESM registration adapters. Their scene UUIDs, serialized fields, physics settings and fruit tiers remain unchanged. The round-end cascade snapshots fruit nodes and uses the scene component scheduler rather than raw timers. A pairwise merge reservation prevents overlapping physics contacts from consuming the same fruit twice; the final watermelon animation no longer re-enables input after a round has ended. The existing particle animations keep their timing, with per-node callback capture corrected.
+
+## Advertising removal
+
+The game loads the local Creator scene directly and restarts locally, without advertising callbacks or legacy score/network endpoints. The promotional chest (which had been repurposed as a random fruit reroll), more-games and banner nodes are inactive and their click handlers removed. Removed the standalone promotional icon prefab and its settings/cache entries. Packed scene node indices and shared sprite atlases are retained to avoid breaking unrelated serialized references. Local high-score persistence and normal watermelon celebration remain intact.

@@ -2306,22 +2306,6 @@
           "node": {
             "__id__": 2
           },
-          "adsbutton": [
-            {
-              "__uuid__": "8bEQhVsqdIHb1u9XKoOwL+"
-            },
-            {
-              "__uuid__": "40UZ49JRRHWYJHJtZTV6vr"
-            }
-          ],
-          "adsbutton2": [
-            {
-              "__uuid__": "06IXvbwpRGbJot5Mk4S+BL"
-            },
-            {
-              "__uuid__": "6ctrLi9rxJfatFF+AWULn7"
-            }
-          ],
           "caidia": [
             {
               "__uuid__": "273daJCAFM1JF0aIe+1DSg"
@@ -4000,16 +3984,7 @@
           "_normalMaterial": {
             "__uuid__": "ecpdLyjvZBwrvm+cedCcQy"
           },
-          "clickEvents": [
-            {
-              "__type__": "cc.ClickEvent",
-              "target": {
-                "__id__": 36
-              },
-              "_componentId": "47901xGYuJBULv7U12/mbpk",
-              "handler": "adsButtonFunc"
-            }
-          ],
+          "clickEvents": [],
           "_N$transition": 3,
           "transition": 3,
           "_N$target": {
@@ -4037,7 +4012,8 @@
           0.7,
           1
         ]
-      }
+      },
+      "_active": false
     },
     {
       "__type__": "cc.Node",
@@ -4147,9 +4123,6 @@
           },
           "congratulation": {
             "__id__": 60
-          },
-          "adsButton": {
-            "__id__": 34
           }
         }
       ],
@@ -5909,9 +5882,6 @@
           "overTxt": {
             "__id__": 97
           },
-          "moreGameBtn": {
-            "__id__": 100
-          },
           "reStartBtn": {
             "__id__": 104
           },
@@ -5925,15 +5895,6 @@
           },
           "bencichengji": {
             "__id__": 81
-          },
-          "gengduoyouxi": {
-            "__id__": 101
-          },
-          "adsButton2": {
-            "__id__": 98
-          },
-          "bannerButton": {
-            "__id__": 114
           }
         }
       ],
@@ -6781,16 +6742,7 @@
           "_normalMaterial": {
             "__uuid__": "ecpdLyjvZBwrvm+cedCcQy"
           },
-          "clickEvents": [
-            {
-              "__type__": "cc.ClickEvent",
-              "target": {
-                "__id__": 75
-              },
-              "_componentId": "78235dKIMdFVqcEjSP7q4OM",
-              "handler": "adsButtonFunc2"
-            }
-          ],
+          "clickEvents": [],
           "_N$transition": 3,
           "transition": 3,
           "_N$target": {
@@ -6818,7 +6770,8 @@
           0.7,
           1
         ]
-      }
+      },
+      "_active": false
     },
     {
       "__type__": "cc.Node",
@@ -6909,7 +6862,8 @@
         ]
       },
       "_groupIndex": 2,
-      "groupIndex": 2
+      "groupIndex": 2,
+      "_active": false
     },
     {
       "__type__": "cc.Node",

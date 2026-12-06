@@ -1,6 +1,5 @@
 // Shared mutable state used by existing Cocos scene components.
 export const gameConfig = {
-  GameClubButton: null,
   GameScene: null,
   launchScene: null,
   Bros: null,
@@ -9,9 +8,6 @@ export const gameConfig = {
   gameScore: 0,
   standScore: 30,
   GAME_OVER_BOOL: true,
-  publicGameBool: false,
-  ranLinkData: null,
-  recGameData: null,
   InfoData: null,
   endShow0: null,
   endShow1: null,
@@ -20,7 +16,6 @@ export const gameConfig = {
   infoGameName: null,
   showText: null,
   startText: null,
-  moreGameText: null,
   playAgainText: null,
   playNum: 0,
   noTouchBool: true,

@@ -648,40 +648,26 @@ window.__require = function e(t, n, o) {
       i = e("../Common/Utils"),
       r = e("./MainGameUi"),
       s = e("../common/PlayerInfo"),
-      l = e("../common/DynamicLoad"),
       u = cc._decorator,
       d = u.ccclass,
       p = u.property,
       f = function (e) {
         function t() {
           var t = null !== e && e.apply(this, arguments) || this;
-          return t.clickMask = null, t.failedUiBox = null, t.di = null, t.levelTxt = null, t.guan = null, t.continueTip = null, t.scoreLabel = null, t.highScoreNode = null, t.highScore = null, t.highScoreLabel = null, t.resultTxt = null, t.overTxt = null, t.moreGameBtn = null, t.reStartBtn = null, t.failedBoxPos = cc.v2(0, -500), t.standardScore = 0, t.canClick = !1, t.bgMask = null, t.bencichengji = null, t.bencichengjiarr = [], t.gengduoyouxi = null, t.gengduoyouxiarr = [], t.adsButton2 = null, t.bannerButton = null, t
+          return t.clickMask = null, t.failedUiBox = null, t.di = null, t.levelTxt = null, t.guan = null, t.continueTip = null, t.scoreLabel = null, t.highScoreNode = null, t.highScore = null, t.highScoreLabel = null, t.resultTxt = null, t.overTxt = null, t.reStartBtn = null, t.failedBoxPos = cc.v2(0, -500), t.standardScore = 0, t.canClick = !1, t.bgMask = null, t.bencichengji = null, t.bencichengjiarr = [], t
         }
         var n;
         return o(t, e), n = t, t.prototype.onLoad = function () {
           null != n.Instance && n.Instance.destroy(), n.Instance = this, this.clickMask.setContentSize(cc.winSize.width, cc.winSize.height), this.bgMask.setContentSize(cc.winSize.width, cc.winSize.height), this.failedUiBox.y = cc.winSize.height / 2 + this.failedUiBox.height / 2
         }, t.prototype.start = function () {
-          var e = this,
-            t = i.default.returnCurrentLanType();
-          1 != t && (this.bencichengji.getComponent(cc.Sprite).spriteFrame = this.bencichengjiarr[t - 1], this.gengduoyouxi.getComponent(cc.Sprite).spriteFrame = this.gengduoyouxiarr[t - 1]), this.continueTip.getComponent(cc.Label).string = 1 == t ? "\u70b9\u51fb\u7ee7\u7eed" : 2 == t ? "\u9ede\u64ca\u7e7c\u7e8c" : 4 == t ? "\ud074\ub9ad \ud558\uc5ec \uacc4\uc18d" : "Click Continue", this.reStartBtn.runAction(cc.repeatForever(cc.sequence(cc.scaleTo(.5, 1.1), cc.scaleTo(.55, 1), cc.delayTime(.5)))), cc.tween(this.moreGameBtn).to(.5, {
-            scale: 1.1
-          }).to(.5, {
-            scale: 1
-          }).union().repeatForever().start(), cc.tween(this.adsButton2).call(function () {
-            e.adsButton2.children[0].getComponent(cc.Sprite).spriteFrame = l.default.Instance.adsbutton2[0]
-          }).delay(.5).call(function () {
-            e.adsButton2.children[0].getComponent(cc.Sprite).spriteFrame = l.default.Instance.adsbutton2[1]
-          }).delay(.5).union().repeatForever().start()
-        }, t.prototype.update = function (e) { }, t.prototype.adsButtonFunc2 = function () {
-          // window.location.href = "https://interaction.clotfun.online/horse?appkey=8fa2be346ab599d74b7b35732652ab4d&adSpaceKey=189da8b9d29788c1cf058587fa2f7b9c&from=H5&1=1"
-        }, t.prototype.bannerButtonFunc = function () {
-          // window.location.href = "https://interaction.clotfun.online/horse?appkey=8fa2be346ab599d74b7b35732652ab4d&adSpaceKey=1baa3dd0d2eeb6e18a5f7a6d6e410e1a&from=H5&1=1"
+          var t = i.default.returnCurrentLanType();
+          1 != t && this.bencichengjiarr[t - 1] && (this.bencichengji.getComponent(cc.Sprite).spriteFrame = this.bencichengjiarr[t - 1]), this.continueTip.getComponent(cc.Label).string = 1 == t ? "\u70b9\u51fb\u7ee7\u7eed" : 2 == t ? "\u9ede\u64ca\u7e7c\u7e8c" : 4 == t ? "\ud074\ub9ad \ud558\uc5ec \uacc4\uc18d" : "Click Continue", this.reStartBtn.runAction(cc.repeatForever(cc.sequence(cc.scaleTo(.5, 1.1), cc.scaleTo(.55, 1), cc.delayTime(.5))))
         }, t.prototype.ShowFailedUi = function (e, t) {
           var n = this;
           this.scheduleOnce(function () {
             r.default.Instance.HideScorePanel(), n.levelTxt.string = r.default.Instance.level.toString(), n.scoreLabel.string = s.default.score.toString(), n.highScoreLabel.string = t, n.resultTxt.string = n.GetContentByScore(e), n.overTxt.string = "\u5f53\u524d\u5173\u5361\u5df2\u5b8c\u6210" + Math.floor(r.default.Instance.nowYQ / r.default.Instance.passlevelYQ * 100) + "%", n.canClick = !1, n.levelTxt.string = e, n.bgMask.runAction(cc.fadeTo(.36, 150)), n.scheduleOnce(function () {
               i.default.CenteredUi(10, this.di, this.levelTxt.node, this.guan), this.failedUiBox.y = cc.winSize.height / 2 + this.failedUiBox.height / 2, this.failedUiBox.runAction(cc.sequence(cc.moveTo(.36, this.failedBoxPos).easing(cc.easeBackOut()), cc.callFunc(function () {
-                this.clickMask.on(cc.Node.EventType.TOUCH_START, this.OnClickCloseMask, this), this.moreGameBtn.on(cc.Node.EventType.TOUCH_START, this.OnClickMoreGame, this), this.continueTip.opacity = 0, this.continueTip.runAction(cc.repeatForever(cc.sequence(cc.fadeIn(.5), cc.delayTime(.5), cc.fadeOut(.5)))), this.canClick = !0
+                this.clickMask.on(cc.Node.EventType.TOUCH_START, this.OnClickCloseMask, this), this.continueTip.opacity = 0, this.continueTip.runAction(cc.repeatForever(cc.sequence(cc.fadeIn(.5), cc.delayTime(.5), cc.fadeOut(.5)))), this.canClick = !0
               }, this)))
             }, 0)
           }, .5)
@@ -691,21 +677,16 @@ window.__require = function e(t, n, o) {
           this.failedUiBox.runAction(cc.moveTo(.3, e).easing(cc.easeBackIn()))
         }, t.prototype.OnClickCloseMask = function () {
           this.canClick && 0 == cc.find("Canvas/uiEffectPanel").childrenCount && a.default.Instance.RestartGame()
-        }, t.prototype.OnClickMoreGame = function () {
-          this.canClick && (this.moreGameBtn.off(cc.Node.EventType.TOUCH_START, this.OnClickMoreGame, this), this.canClick = !1, this.moreGameBtn.runAction(cc.sequence(cc.scaleTo(.1, 1.1), cc.scaleTo(.1, 1))), this.scheduleOnce(function () {
-            // window.location.href = "http://m.wesane.com/"
-          }, .15))
         }, t.prototype.GetContentByScore = function (e) {
           var t = Math.ceil(e / 1500 * 94);
           t > 94 && (t = 94);
           var n = 5 + t;
           return "\u51fb\u8d25\u4e86\u5168\u7403" + n + "%\u7684\u73a9\u5bb6\uff01", ["\u51fb\u8d25\u4e86\u5168\u7403" + n + "%\u7684\u73a9\u5bb6\uff01", "\u64ca\u6557\u4e86\u5168\u7403" + n + "%\u7684\u73a9\u5bb6\uff01", "Beat " + n + " % of global players", "\uc804 \uc138\uacc4" + n + "% \uc758 \uc720 \uc800 \ub97c \uc774 \uacbc \uc2b5 \ub2c8 \ub2e4"][i.default.returnCurrentLanType() - 1]
-        }, t.Instance = null, c([p(cc.Node)], t.prototype, "clickMask", void 0), c([p(cc.Node)], t.prototype, "failedUiBox", void 0), c([p(cc.Node)], t.prototype, "di", void 0), c([p(cc.Label)], t.prototype, "levelTxt", void 0), c([p(cc.Node)], t.prototype, "guan", void 0), c([p(cc.Node)], t.prototype, "continueTip", void 0), c([p(cc.Label)], t.prototype, "scoreLabel", void 0), c([p(cc.Node)], t.prototype, "highScoreNode", void 0), c([p(cc.Node)], t.prototype, "highScore", void 0), c([p(cc.Label)], t.prototype, "highScoreLabel", void 0), c([p(cc.Label)], t.prototype, "resultTxt", void 0), c([p(cc.Label)], t.prototype, "overTxt", void 0), c([p(cc.Node)], t.prototype, "moreGameBtn", void 0), c([p(cc.Node)], t.prototype, "reStartBtn", void 0), c([p(cc.Vec2)], t.prototype, "failedBoxPos", void 0), c([p], t.prototype, "standardScore", void 0), c([p(cc.Node)], t.prototype, "bgMask", void 0), c([p(cc.Node)], t.prototype, "bencichengji", void 0), c([p(cc.SpriteFrame)], t.prototype, "bencichengjiarr", void 0), c([p(cc.Node)], t.prototype, "gengduoyouxi", void 0), c([p(cc.SpriteFrame)], t.prototype, "gengduoyouxiarr", void 0), c([p(cc.Node)], t.prototype, "adsButton2", void 0), c([p(cc.Node)], t.prototype, "bannerButton", void 0), t = n = c([d], t)
+        }, t.Instance = null, c([p(cc.Node)], t.prototype, "clickMask", void 0), c([p(cc.Node)], t.prototype, "failedUiBox", void 0), c([p(cc.Node)], t.prototype, "di", void 0), c([p(cc.Label)], t.prototype, "levelTxt", void 0), c([p(cc.Node)], t.prototype, "guan", void 0), c([p(cc.Node)], t.prototype, "continueTip", void 0), c([p(cc.Label)], t.prototype, "scoreLabel", void 0), c([p(cc.Node)], t.prototype, "highScoreNode", void 0), c([p(cc.Node)], t.prototype, "highScore", void 0), c([p(cc.Label)], t.prototype, "highScoreLabel", void 0), c([p(cc.Label)], t.prototype, "resultTxt", void 0), c([p(cc.Label)], t.prototype, "overTxt", void 0), c([p(cc.Node)], t.prototype, "reStartBtn", void 0), c([p(cc.Vec2)], t.prototype, "failedBoxPos", void 0), c([p], t.prototype, "standardScore", void 0), c([p(cc.Node)], t.prototype, "bgMask", void 0), c([p(cc.Node)], t.prototype, "bencichengji", void 0), c([p(cc.SpriteFrame)], t.prototype, "bencichengjiarr", void 0), t = n = c([d], t)
       }(cc.Component);
     n.default = f, cc._RF.pop()
   }, {
     "../Common/Utils": "Utils",
-    "../common/DynamicLoad": "DynamicLoad",
     "../common/PlayerInfo": "PlayerInfo",
     "./GameManager": "GameManager",
     "./MainGameUi": "MainGameUi"
@@ -779,16 +760,15 @@ window.__require = function e(t, n, o) {
         }, t.prototype.GameOver = function () {
           var e = cc.find("Canvas").getComponent("MainGameJS"),
             t = r.default.Instance.GetPlayerHighScore();
-          this.score > t && (t = this.score, r.default.Instance.SetPlayerHighScore(t)), e.SetScore(this.score), e.SetGameEndScore(), a.default.Instance.ShowFailedUi(s.default.score, t)
+          this.score > t && (t = this.score, r.default.Instance.SetPlayerHighScore(t)), e.SetScore(this.score), a.default.Instance.ShowFailedUi(s.default.score, t)
         }, t.prototype.RestartGame = function () {
           cc.find("Canvas").getComponent("MainGameJS").RestartGame()
-        }, t.prototype.GetGameEndShowInfo = function () {
-          return cc.find("Canvas").getComponent("MainGameJS").GetGameEndInfo()
+
         }, t.prototype.ToEnd = function () {
           cc.find("Canvas").getComponent("MainGameJS").gameEnd1()
         }, t.prototype.PhysicsSystemCtrl = function (e, t) {
           cc.director.getPhysicsManager().enabled = e, cc.director.getPhysicsManager().gravity = cc.v2(0, -300), t && (cc.director.getPhysicsManager().debugDrawFlags = cc.PhysicsManager.DrawBits.e_shapeBit), cc.director.getCollisionManager().enabled = e, cc.director.getCollisionManager().enabledDebugDraw = t
-        }, t.Instance = null, t.isShowAd = !1, t = n = c([u], t)
+        }, t.Instance = null, t = n = c([u], t)
       }(cc.Component));
     n.default = d, cc._RF.pop()
   }, {
@@ -831,87 +811,9 @@ window.__require = function e(t, n, o) {
         }) : cc.director.preloadScene(e, function () {
           cc.director.loadScene(e)
         })
-      },
-      loadingLayer: function (e) {
-        cc.loader.loadRes(e, function (e, t) {
-          if (!e) {
-            var n = cc.instantiate(t);
-            cc.director.getScene().children[0].addChild(n, 100)
-          }
-        })
       }
     };
     t.exports = o, cc._RF.pop()
-  }, {
-    GameConfig: "GameConfig"
-  }],
-  HttpManagerJs: [function (e, t, n) {
-    "use strict";
-    var o;
-
-    function c(e, t, n) {
-      return t in e ? Object.defineProperty(e, t, {
-        value: n,
-        enumerable: !0,
-        configurable: !0,
-        writable: !0
-      }) : e[t] = n, e
-    }
-    cc._RF.push(t, "197e1hfNnxIcJx73V3VhUxY", "HttpManagerJs");
-    var a = e("GameConfig"),
-      i = (c(o = {
-        // URL: "",
-        cacheList: null,
-        isBusy: null,
-        req: null,
-        method: "get",
-        perform: null,
-        retGameId: 0
-      }, "cacheList", []),
-        c(o, "ctor", function () { }), c(o, "checkHave", function () {
-          this.isBusy || this.sendOne()
-        }), c(o, "httpInitUrl", function (e) {
-          this.retGameId = e
-        }),
-        c(o, "send", function (e, t, n, o) {
-          this.cacheList.push({
-            type: e,
-            data: t,
-            func: n,
-            target: o
-          }), this.isBusy || this.sendOne()
-        }),
-        c(o, "sendOne", function () {
-          var t = a.launchScene, n = a.Bros;
-          cc.director.loadScene(t, function (error) {
-            if (error) {
-              console.error(error);
-              if (window.gameLoading) window.gameLoading.fail();
-              return;
-            }
-            if (n) {
-              var e = document.getElementById("GameDiv");
-              if (e) e.style.backgroundImage = "";
-            }
-          })
-        }),
-        c(o, "returnLanguage", function () {
-          return ("" + window.navigator.language).toLocaleLowerCase()
-        }),
-        c(o, "onErrorHandler", function () {
-          cc.log("\u7f51\u7edc\u9519\u8bef"), this.isBusy = !1, this.perform.target ? this.perform.func.call(this.perform.target, -1) : this.perform.func(-1)
-        }),
-        c(o, "onTimeoutHandler", function () {
-          cc.log("\u8bf7\u6c42\u8d85\u65f6"), this.isBusy = !1, this.perform.target ? this.perform.func.call(this.perform.target, -1) : this.perform.func(-1)
-        }),
-        c(o, "clearAll", function () {
-          for (var e = this.cacheList.length, t = 0; t < e; t++) {
-            var n = this.cacheList[t];
-            n && (n.target ? n.func.call(n.target, -1) : n.func(-1))
-          }
-          this.cacheList.length = 0
-        }), o);
-    t.exports = i, cc._RF.pop()
   }, {
     GameConfig: "GameConfig"
   }],
@@ -921,74 +823,11 @@ window.__require = function e(t, n, o) {
     "../common/PlayerInfo": "PlayerInfo",
     "./GameFunction": "GameFunction"
   }],
-  LanguageSetJs: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "4754e8KuPZJCqklCNyKpG29", "LanguageSetJs");
-    t.exports = {
-      language_1: {
-        game_name: "\u300c\u5c04\u82f9\u679c\u300d",
-        game_name1: "\u5c04\u82f9\u679c",
-        game_info: "\u628a\u63e1\u65f6\u673a\uff0c\u5c04\u4e2d\u82f9\u679c\u3002",
-        txtStart: "\u5f00\u59cb",
-        txtMore: "\u66f4\u591a\u6e38\u620f",
-        txtAgain: "\u518d\u73a9\u4e00\u6b21",
-        txtShare1: "\u5728\u6e38\u620f\u4e2d ",
-        txtShare2: "\u5f97\u5206\u4e86\uff0c\u597d\u554a!\u4f60\u548c\u6211\u4e00\u8d77\u6765\u6bd4\u8d5b!",
-        bgRgb: "#3698C5",
-        gameT1: "\u5173\u6ce8\u6211\u4eec",
-        gameT2: "\u7eb8\u724c\u63a5\u9f99",
-        gameT3: "\u9526\u4e0a\u6dfb\u82b1",
-        gameUrl1: "http://g.regogame.com/game/9/",
-        gameUrl2: "http://g.regogame.com/game/3/",
-        gameT11: "\u5173\u6ce8\u5fae\u4fe1",
-        gameT12: "\u5173\u6ce8Kakao",
-        gameT13: "\u5173\u6ce8Line",
-        gameEndL: "\u6e38 \u620f \u7ed3 \u675f",
-        gameEndL1: "\u7a0d \u5019 \u67e5 \u770b \u5206 \u6570"
-      },
-      language_2: {
-        game_name: "\u300cShot Apples\u300d",
-        game_name1: "Shot Apples",
-        game_info: "Seize the opportunity and shoot the apple.",
-        txtStart: "Start",
-        txtMore: "More Game",
-        txtAgain: "Play Again",
-        txtShare1: "In Game ",
-        txtShare2: " Let's play together!",
-        bgRgb: "#3698C5",
-        gameT1: "Follow Us",
-        gameT2: "Thousand Flower",
-        gameT3: "Eliminate Star",
-        gameUrl1: "http://g.fromgame.com/game/53",
-        gameUrl2: "http://g.fromgame.com/game/13",
-        gameT11: "Focus WeChat",
-        gameT12: "Focus Kakao",
-        gameT13: "Focus Line",
-        gameEndL: "Game OVer",
-        gameEndL1: "View the score later"
-      }
-    }, cc._RF.pop()
-  }, {}],
-  LoadSceneJs: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "3ef908fwfNIwJsOjET8tCh2", "LoadSceneJs");
-    var o = {
-      goToCover: function (e, t, n, o, c) {
-        var a = e;
-        a = null == a || void 0 == a || e, console.log("LoadBoolBeforeLoadS", a), this.needShow = !1, a && a ? (this.needShow = !0, showMyAds()) : this.needShow = !1, this.needShow ? (void 0 == preloader && this.startGoToGame(n, o, c), resCompleteFlag = !0, adCompleteFlag && resCompleteFlag && this.startGoToGame(n, o, c)) : this.startGoToGame(n, o, c)
-      },
-      startGoToGame: function (e, t, n) {
-        console.log("goToScene"), noAdGoToScene()
-      }
-    };
-    t.exports = o, cc._RF.pop()
-  }, {}],
   MainGameJS: [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "0e7a8SkMLxEY7nCB1Bqi8WZ", "MainGameJS");
     var o = e("GameConfig"),
-      c = e("GameUiTools"),
-      a = e("MainManage");
+      c = e("GameUiTools");
     cc.Class({
       extends: cc.Component,
       properties: {
@@ -1008,8 +847,7 @@ window.__require = function e(t, n, o) {
           this.gameHeight = cc.winSize.height,
           o.playNum,
           o.playNum++,
-          c.loadingLayer("panel/LinkIconSpr"),
-          o.mainGameJs = this, o.publicGameBool || this.play()
+          o.mainGameJs = this
       },
       play: function () {
         // var e = this;
@@ -1029,7 +867,7 @@ window.__require = function e(t, n, o) {
         console.log("touchEnd")
       },
       gameEnd: function () {
-        o.GAME_OVER_BOOL = !1, a.gameOverShowText(o.gameScore, 1), this.node.runAction(cc.sequence(cc.delayTime(.5), cc.callFunc(this.gameEnd1.bind(this))))
+        o.GAME_OVER_BOOL = !1, this.node.runAction(cc.sequence(cc.delayTime(.5), cc.callFunc(this.gameEnd1.bind(this))))
       },
       returnCurrentLanType: function () {
         var e = 1;
@@ -1048,7 +886,7 @@ window.__require = function e(t, n, o) {
       gameEnd1: function () {
         var e = this,
           t = this.returnCurrentLanType();
-        1 == t ? (this.gameOverT1.string = "游戏结束", this.gameOverT2.string = "刮开有奖") : 2 == t ? (this.gameOverT1.string = "刮开有奖", this.gameOverT2.string = "刮开有奖") : 4 == t ? (this.gameOverT1.string = "刮开有奖", this.gameOverT2.string = "刮开有奖") : (this.gameOverT1.string = "Game Over", this.gameOverT2.string = "Restart"), this.gameOveEndBool = !0, this.gameOverT1.node.zIndex = 999, this.gameOverT2.node.zIndex = 999, this.gameOverToEnd.zIndex = 999, this.gameOverT1.node.opacity = 0, this.gameOverT1.node.y = 100, this.gameOverToEnd.y = 0, this.gameOverT1.node.runAction(cc.sequence(cc.delayTime(.2), cc.spawn(cc.fadeIn(1), cc.moveBy(1, 0, -50)), cc.delayTime(.3))), this.gameOverToEnd.runAction(cc.sequence(cc.fadeTo(1, 100), cc.callFunc(function () {
+        this.gameOverT1.string = ["游戏结束", "遊戲結束", "Game Over", "게임 종료"][t - 1], this.gameOverT2.string = ["查看成绩", "查看成績", "View Score", "점수 보기"][t - 1], this.gameOveEndBool = !0, this.gameOverT1.node.zIndex = 999, this.gameOverT2.node.zIndex = 999, this.gameOverToEnd.zIndex = 999, this.gameOverT1.node.opacity = 0, this.gameOverT1.node.y = 100, this.gameOverToEnd.y = 0, this.gameOverT1.node.runAction(cc.sequence(cc.delayTime(.2), cc.spawn(cc.fadeIn(1), cc.moveBy(1, 0, -50)), cc.delayTime(.3))), this.gameOverToEnd.runAction(cc.sequence(cc.fadeTo(1, 100), cc.callFunc(function () {
           e.gameOverToEnd.getComponent(cc.Button).enabled = !0
         }))), this.gameOverT2.node.opacity = 0, this.gameOverT2.node.y = this.gameOverT1.node.y - 100, this.gameOverT2.node.runAction(cc.sequence(cc.delayTime(.2), cc.spawn(cc.fadeIn(1), cc.moveBy(1, 0, -50)), cc.delayTime(.3))), this.gameOverT2.node.runAction(cc.sequence(cc.delayTime(2), cc.scaleTo(.3, 1.2).easing(cc.easeSineInOut()), cc.scaleTo(.3, 1).easing(cc.easeSineInOut()))).repeatForever()
       },
@@ -1056,8 +894,7 @@ window.__require = function e(t, n, o) {
         this.gameOverT1.node.active = !1,
           this.gameOverT2.node.active = !1,
           this.gameOverToEnd.active = !1,
-          o.publicGameBool || this.play(),
-          a.gotoEndLayer1()
+          cc.find("Canvas/gameManager").getComponent("GameManager").GameOver()
       },
       start: function () { },
       update: function (e) {
@@ -1072,19 +909,12 @@ window.__require = function e(t, n, o) {
         o.gameScore = e
       },
       RestartGame: function () {
-        o.GAME_OVER_BOOL = !0, o.gameScore = 0, o.publicGameBool || c.loadingScene("MainGameScene")
-      },
-      SetGameEndScore: function () {
-        a.gameOverShowText(o.gameScore, 1)
-      },
-      GetGameEndInfo: function () {
-        return a.endHttpShowInfo
+        o.GAME_OVER_BOOL = !0, o.gameScore = 0, c.loadingScene("MainGameScene")
       }
     }), cc._RF.pop()
   }, {
     GameConfig: "GameConfig",
-    GameUiTools: "GameUiTools",
-    MainManage: "MainManage"
+    GameUiTools: "GameUiTools"
   }],
   MainGameUi: [function (e, t, n) {
     "use strict";
@@ -1120,42 +950,30 @@ window.__require = function e(t, n, o) {
     });
     var a = e("../common/PlayerInfo"),
       i = e("./EffectCenter"),
-      b = e("./GameFunction"),
       r = e("./AudioManager"),
       s = e("./DataManager"),
-      l = e("../commonJs/GameConfig"),
-      u = e("../common/DynamicLoad"),
       d = cc._decorator,
       p = d.ccclass,
       f = d.property,
       h = function (e) {
         function t() {
           var t = null !== e && e.apply(this, arguments) || this;
-          return t.mainCamera = null, t.bgLayer = null, t.scoreLabel = null, t.scorePanel = null, t.guidePanel = null, t.injuredPanel = null, t.levelPanel = null, t.levelProgress = null, t.heartPanel = null, t.congratulation = null, t.adsButton = null, t.player = null, t.basicsScore = 300, t.currentScore = 0, t.targetScore = 0, t.scoreChangeValue = 0, t.isScoreChange = !1, t.lerpCtrl = !1, t.relerpCtrl = !1, t.level = 1, t.nowYQ = 0, t.passlevelYQ = 1, t.congratulationTime = 0, t
+          return t.mainCamera = null, t.bgLayer = null, t.scoreLabel = null, t.scorePanel = null, t.guidePanel = null, t.injuredPanel = null, t.levelPanel = null, t.levelProgress = null, t.heartPanel = null, t.congratulation = null, t.player = null, t.basicsScore = 300, t.currentScore = 0, t.targetScore = 0, t.scoreChangeValue = 0, t.isScoreChange = !1, t.lerpCtrl = !1, t.relerpCtrl = !1, t.level = 1, t.nowYQ = 0, t.passlevelYQ = 1, t.congratulationTime = 0, t
         }
         var n;
         return o(t, e), n = t, t.prototype.onLoad = function () {
           null != n.Instance && n.Instance.destroy(), n.Instance = this
         }, t.prototype.start = function () {
-          var e = this;
           this.ShowScorePanel(), s.default.Instance.GetLevel() % 5 == 1 ? (this.passlevelYQ = .12,
             this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 2 ? (this.passlevelYQ = .31,
               this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 3 ? (this.passlevelYQ = .51,
                 this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 4 ? (this.passlevelYQ = .71,
                   this.lerpCtrl = !0) : s.default.Instance.GetLevel() % 5 == 0 && (this.passlevelYQ = 1,
-                    this.lerpCtrl = !0), cc.tween(this.adsButton).call(function () {
-                      e.adsButton.children[0].getComponent(cc.Sprite).spriteFrame = u.default.Instance.adsbutton[0]
-                    }).delay(.5).call(function () {
-                      e.adsButton.children[0].getComponent(cc.Sprite).spriteFrame = u.default.Instance.adsbutton[1]
-                    }).delay(.5).union().repeatForever().start()
+                    this.lerpCtrl = !0)
         }, t.prototype.update = function (e) {
           this.UpdateScoreLabel(e),
             this.lerpCtrl && this.lerpNumFunc(this.passlevelYQ),
             this.levelPanel.children[1].getComponent(cc.Label).string = s.default.Instance.GetLevel().toString()
-        }, t.prototype.adsButtonFunc = function () {
-          b.default.Instance.targetFruit.setPosition(1000, -200)
-          b.default.Instance.targetFruit.destroy()
-          b.default.Instance.createOneFruit(Math.floor(Math.random() * 6))
         }, t.prototype.TestPasslevel = function () {
           var e = this;
           this.lerpCtrl = !0,
@@ -1219,167 +1037,17 @@ window.__require = function e(t, n, o) {
           var e = this;
           this.congratulation.children[2].active = !1, this.congratulation.children[1].runAction(cc.sequence(cc.scaleTo(.5, 0).easing(cc.easeBackIn()), cc.callFunc(function () {
             e.congratulation.active = !1, a.default.GameUpdateCtrl = !0
-          }))), l.publicGameBool || adBreak({
-            type: "next",
-            name: "restart-game"
-          }), this.scheduleOnce(function () {
+          }))), this.scheduleOnce(function () {
             e.player.getComponent(cc.PolygonCollider).enabled = !0
           }, 1)
-        }, t.Instance = null, c([f(cc.Node)], t.prototype, "mainCamera", void 0), c([f(cc.Node)], t.prototype, "bgLayer", void 0), c([f(cc.Label)], t.prototype, "scoreLabel", void 0), c([f(cc.Node)], t.prototype, "scorePanel", void 0), c([f(cc.Node)], t.prototype, "guidePanel", void 0), c([f(cc.Node)], t.prototype, "injuredPanel", void 0), c([f(cc.Node)], t.prototype, "levelPanel", void 0), c([f(cc.Node)], t.prototype, "levelProgress", void 0), c([f(cc.Node)], t.prototype, "heartPanel", void 0), c([f(cc.Node)], t.prototype, "congratulation", void 0), c([f(cc.Node)], t.prototype, "adsButton", void 0), c([f(cc.Node)], t.prototype, "player", void 0), t = n = c([p], t)
+        }, t.Instance = null, c([f(cc.Node)], t.prototype, "mainCamera", void 0), c([f(cc.Node)], t.prototype, "bgLayer", void 0), c([f(cc.Label)], t.prototype, "scoreLabel", void 0), c([f(cc.Node)], t.prototype, "scorePanel", void 0), c([f(cc.Node)], t.prototype, "guidePanel", void 0), c([f(cc.Node)], t.prototype, "injuredPanel", void 0), c([f(cc.Node)], t.prototype, "levelPanel", void 0), c([f(cc.Node)], t.prototype, "levelProgress", void 0), c([f(cc.Node)], t.prototype, "heartPanel", void 0), c([f(cc.Node)], t.prototype, "congratulation", void 0), c([f(cc.Node)], t.prototype, "player", void 0), t = n = c([p], t)
       }(cc.Component);
     n.default = h, cc._RF.pop()
   }, {
-    "../common/DynamicLoad": "DynamicLoad",
     "../common/PlayerInfo": "PlayerInfo",
-    "../commonJs/GameConfig": "GameConfig",
     "./AudioManager": "AudioManager",
     "./DataManager": "DataManager",
-    "./EffectCenter": "EffectCenter",
-    "./GameFunction": "GameFunction",
-  }],
-  MainManage: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "946adGkxvdBmZXnlD952XtK", "MainManage");
-    var o = e("HttpManagerJs"),
-      c = e("LanguageSetJs"),
-      a = e("GameConfig"),
-      i = e("LoadSceneJs"),
-      r = (e("GameUiTools"), {
-        gameHttpId: 0,
-        subScoreHttp: null,
-        gameNameText: null,
-        gameInfoText: null,
-        txtStartText: null,
-        txtMoreText: null,
-        txtAgainText: null,
-        gameEndLText: null,
-        gameEndL1Text: null,
-        bgLayRgb: null,
-        gameEndName1: null,
-        gameEndName2: null,
-        gameEndUrl1: null,
-        gameEndUrl2: null,
-        langugeType: 1,
-        ranLinkData: null,
-        adShowBefore: !1,
-        adShowAfter: !0,
-        endLayCol: null,
-        moreBtnBgCol: null,
-        moreBtnTextCol: null,
-        recGameData: null,
-        recGameUrl: null,
-        recGameDelPau: null,
-        recGameDelPer: null,
-        recGameimg1: null,
-        recGameimg2: null,
-        recGamePos: null,
-        InfoData: null,
-        endShow0: null,
-        endShow1: null,
-        endShow2: null,
-        endShow3: null,
-        infoGameName: null,
-        showText: null,
-        startText: null,
-        moreGameText: null,
-        playAgainText: null,
-        endHttpShowInfo: null,
-        moreGameUrl: null,
-        init: function (e, t, n) {
-          if (!a.publicGameBool) {
-            if (a.playNum >= 1) return;
-            a.playNum++
-          }
-          a.launchScene = e, a.Bros = t, a.caS = n, this.curType = 1, this.getHttpGameId(), this.gamePV_load(), o.httpInitUrl(this.gameHttpId), o.send("103", null, this.getLinkGameReturn, this);
-          var c = this.initLanguage();
-          this.gameNameText = c.game_name, this.gameInfoText = c.game_info, this.txtStartText = c.txtStart, this.txtMoreText = c.txtMore, this.txtAgainText = c.txtAgain, this.gameEndLText = c.gameEndL, this.gameEndL1Text = c.gameEndL1, this.bgLayRgb = c.bgRgb, this.gameEndName1 = c.gameT2, this.gameEndName2 = c.gameT3, this.gameEndUrl1 = c.gameUrl1, this.gameEndUrl2 = c.gameUrl2, this.langugeType = this.curType
-        },
-        getHttpGameId: function () {
-          var e = window.location.href,
-            t = e.substring(0, e.lastIndexOf("//") + 2),
-            n = window.location.host,
-            o = t + n + "/Service/Share/index";
-          this.gameAllHttp = o, cc.log("gameAll", this.gameAllHttp), this.subScoreHttp = t + n + "/Service/Score/index", this.gamePvHttp = t + n + "/Service/GamePv/index";
-          var c = document.URL,
-            a = 0,
-            i = c.substring(c.lastIndexOf("/game/") + 1, c.length).split("/");
-          i.length >= 2 && (a = i[1]), this.gameHttpId = a, cc.log("gameId", a);
-          e.substring(e.lastIndexOf("//") + 4, e.lastIndexOf("com") + 3);
-          // this.moreGameUrl = "http://m.wesane.com/"
-        },
-        gameOverShowText: function (e, t) {
-          // this.ajaxLoad("http://www.wesane.com/admin.php/Gamescore/saveGamescore", "gameScore=" + e + "&gameId=" + this.gameHttpId + "&gameType=" + t, this.scoreResult)
-        },
-        gamePV_load: function () {
-          // this.ajaxLoad("http://www.wesane.com/admin.php/Activityshow/gamelogo", "gameID=" + this.gameHttpId, this.ajaxOnLogoResult)
-        },
-        ajaxOnLogoResult: function () { },
-        ajaxLoad: function (e, t, n) {
-          var o = cc.loader.getXMLHttpRequest();
-          o.onreadystatechange = n, o.open("POST", e), o.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"), o.send(t)
-        },
-        scoreResult: function (e) {
-          if (null != e.currentTarget.response && "" != e.currentTarget.response) {
-            var t = JSON.parse(e.currentTarget.response);
-            cc.log("endshow", t.content), r.endHttpShowInfo = t.content
-          }
-        },
-        initLanguage: function () {
-          var e = null;
-          return cc.sys.language == cc.sys.LANGUAGE_CHINESE ? (this.curType = 1, e = c.language_1) : (cc.log("\u82f1\u6587"), this.curType = 2, e = c.language_2), e
-        },
-        getLinkGameReturn: function (e, t, n, o) {
-          if (console.log("err0", e), console.log("err1", t), console.log("err2", n), console.log("err3", o), 0 == e) {
-            this.ranLinkData = t, console.log("LoadMainGameScnee");
-            var c = a.launchScene,
-              r = a.Bros,
-              s = a.caS;
-            i.goToCover(this.adShowBefore, this.adShowAfter, c, r, s)
-          }
-        },
-        ranRecGameData: function () {
-          if (null != this.recGameData && "" != this.recGameData) {
-            this.returnBool = !1;
-            var e = this.recGameData.length,
-              t = a.returnRanNum(1, e) - 1;
-            cc.log("ranNNN", t), this.recGameUrl = this.recGameData[t].data_link, this.recGameDelPer = this.recGameData[t].delay_per, this.recGameDelPau = this.recGameData[t].delay_pau, this.recGameimg1 = this.recGameData[t].img_1, this.recGameimg2 = this.recGameData[t].img_2, this.recGamePos = this.recGameData[t].poistion
-          }
-        },
-        ranLinkUrl: function () {
-          if (null != this.ranLinkData && this.ranLinkData.gameList && null != this.ranLinkData.gameList) {
-            var e = this.ranLinkData.gameList.length,
-              t = a.returnRanNum(1, e) - 1;
-            return cc.log("templ", t, this.ranLinkData.gameList), cc.log("url", this.ranLinkData.gameList[0].gameName, this.ranLinkData.gameList[0].gameUrl), t
-          }
-          return null
-        },
-        gotoEndLayer: function () {
-          if (a.publicGameBool) this.showGameEndLayer();
-          else {
-            if (adEndComplete = !1, resEndComplete = !1, this.needShow = null, 1 == window.navigator.onLine) {
-              var e = this.adShowAfter;
-              console.log("ad", e), (e = null == e || void 0 == e || this.adShowAfter) ? (this.needShow = !0, console.log("showMyad"), showMyAds()) : this.needShow = !1
-            } else console.log("showOver1"), this.showGameEndLayer(), this.needShow = null;
-            console.log("showMyad2", this.needShow), null != this.needShow && (console.log("showMyad3"), this.needShow ? (console.log("pre", preloader), void 0 == preloader && this.showGameEndLayer(), resEndComplete = !0, adEndComplete && resEndComplete && (console.log("showOver1"), this.showGameEndLayer())) : (console.log("gam"), this.showGameEndLayer()))
-          }
-        },
-        gotoEndLayer1: function () {
-          a.publicGameBool, this.showGameEndLayer()
-        },
-        showAd: function () {
-          showMyAds()
-        },
-        showGameEndLayer: function () {
-          cc.find("Canvas/gameManager").getComponent("GameManager").GameOver()
-        }
-      });
-    t.exports = r, cc._RF.pop()
-  }, {
-    GameConfig: "GameConfig",
-    GameUiTools: "GameUiTools",
-    HttpManagerJs: "HttpManagerJs",
-    LanguageSetJs: "LanguageSetJs",
-    LoadSceneJs: "LoadSceneJs"
+    "./EffectCenter": "EffectCenter"
   }],
   PlayerInfo: [function (require, module, exports) {
     cc._RF.push(module, "ea489dPDU9OZYOr2dE1HqB7", "PlayerInfo");
@@ -1814,80 +1482,6 @@ window.__require = function e(t, n, o) {
     "./GameFunction": "GameFunction",
     "./MainGameUi": "MainGameUi"
   }],
-  linkHttpIconJs: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "95474fr0oNDP7SAidILF03q", "linkHttpIconJs");
-    var o = e("MainManage"),
-      c = e("GameConfig");
-    cc.Class({
-      extends: cc.Component,
-      properties: {
-        iconSpr: cc.Node,
-        iconSpr1: cc.Node
-      },
-      onLoad: function () {
-        if (this._imageArr = [], this.stopUpdateBool = !0, this.gameWidth = cc.winSize.width, this.gameHeight = cc.winSize.height, null != o.recGameData && "" != o.recGameData && null != o.recGameimg1 && "" != o.recGameimg1) {
-          var e = 50 - this.gameWidth / 2,
-            t = this.gameHeight - 50 - this.gameHeight / 2;
-          null != o.recGamePos && "" != o.recGamePos && (1 == o.recGamePos ? (e = 50 - this.gameWidth / 2, t = this.gameHeight - 50 - this.gameHeight / 2) : 2 == o.recGamePos ? (e = this.gameWidth - 50 - this.gameWidth / 2, t = this.gameHeight - 50 - this.gameHeight / 2) : 3 == o.recGamePos ? (e = this.gameWidth - 50 - this.gameWidth / 2, t = 50 - this.gameHeight / 2) : 4 == o.recGamePos && (e = 50 - this.gameWidth / 2, t = 50 - this.gameHeight / 2));
-          var n = o.recGameimg1,
-            c = o.recGameimg2,
-            a = this.iconSpr,
-            i = this.iconSpr1,
-            r = this;
-          cc.loader.load(n, function (n, o) {
-            a.getComponent(cc.Sprite).spriteFrame = new cc.SpriteFrame(o), r.iconSpr.opacity = 0, r.iconSpr.x = e, r.iconSpr.y = t, r._imageArr.push(r.iconSpr)
-          }), cc.loader.load(c, function (n, o) {
-            i.getComponent(cc.Sprite).spriteFrame = new cc.SpriteFrame(o), r.iconSpr1.opacity = 0, r.iconSpr1.x = e, r.iconSpr1.y = t, r._imageArr.push(r.iconSpr1)
-          })
-        }
-        this.addTouchEvents()
-      },
-      showLinkPic: function () {
-        var e = 0,
-          t = 0;
-        e = null != o.recGameDelPau ? o.recGameDelPau : 6, cc.log("dMainManager.recGameDelPer", o.recGameDelPer), t = null != o.recGameDelPer ? o.recGameDelPer : .7, this._imageArr[0].opacity = 255, this._imageArr[0].runAction(cc.repeatForever(cc.sequence(cc.delayTime(e), cc.rotateBy(t, 0, 180), cc.callFunc(function () {
-          this._imageArr[0].setRotation(0), this._imageArr[0].opacity = 0, this._imageArr[1].opacity = 255
-        }, this), cc.delayTime(e), cc.callFunc(function () {
-          this.flowerAction(this._imageArr[1], t)
-        }, this), cc.delayTime(t), cc.callFunc(function () {
-          this._imageArr[1].opacity = 0, this._imageArr[0].opacity = 255
-        }, this))))
-      },
-      flowerAction: function (e, t) {
-        e.runAction(cc.sequence(cc.rotateBy(t, 0, 180), cc.callFunc(function () {
-          e.setRotation(0)
-        })))
-      },
-      start: function () { },
-      addTouchEvents: function () {
-        var e = this,
-          t = {
-            event: cc.EventListener.TOUCH_ONE_BY_ONE,
-            onTouchBegan: function (t, n) {
-              var a = t.getLocation();
-              if (e._imageArr.length >= 2) {
-                var i = Math.abs(a.x - e.gameWidth / 2 - e._imageArr[0].x),
-                  r = Math.abs(a.y - e.gameHeight / 2 - e._imageArr[0].y);
-                i <= 30 && r <= 30 && (c.noTouchBool = !1, null != o.recGameUrl && "" != o.recGameUrl && (e._imageArr[0].runAction(cc.sequence(cc.scaleTo(.1, .8), cc.scaleTo(.1, 1), cc.callFunc(function () {
-                  window.location.href = o.recGameUrl
-                }))), e._imageArr[1].runAction(cc.sequence(cc.scaleTo(.1, .8), cc.scaleTo(.1, 1)))), console.log("touchLinkHttp"))
-              }
-              return !0
-            },
-            onTouchMoved: function (e, t) { },
-            onTouchEnded: function (e, t) { }
-          };
-        cc.EventTarget.call(t, e.node)
-      },
-      update: function (e) {
-        this.stopUpdateBool && this._imageArr.length >= 2 && (this.stopUpdateBool = !1, this.showLinkPic())
-      }
-    }), cc._RF.pop()
-  }, {
-    GameConfig: "GameConfig",
-    MainManage: "MainManage"
-  }],
   "use_v2.1.x_cc.Action": [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "ce2acozQx1Dq7kOhKg5RkBi", "use_v2.1.x_cc.Action"), cc.macro.ROTATE_ACTION_CCW = !0, cc._RF.pop()
@@ -1915,7 +1509,6 @@ window.__require = function e(t, n, o) {
   "RandomFly",
   "SpriteManager",
   "Utils",
-  "linkHttpIconJs",
   "use_v2.1.x_cc.Action"
 ]);
 

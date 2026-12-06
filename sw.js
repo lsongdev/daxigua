@@ -1,5 +1,5 @@
 /* Versioned offline snapshot. Bump VERSION when changing any game asset. */
-const VERSION = '20261206.9';
+const VERSION = '20261206.10';
 const PREFIX = 'daxigua:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL(self.registration.scope);
@@ -17,7 +17,6 @@ const FILES = [
   "res/import/0d/0d669730c.json",
   "res/import/0e/0e4bc3b03.json",
   "res/import/28/2874f8dd-416c-4440-81b7-555975426e93.json",
-  "res/import/41/417a8a59-c0fc-4767-8be2-bf5124bb4b8d.json",
   "res/import/6f/6f801092-0c37-4f30-89ef-c8d960825b36.json",
   "res/import/79/79eafaef-b7ef-45d9-9c3f-591dc836fc7a.json",
   "res/import/ec/eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432.json",

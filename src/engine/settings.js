@@ -20,8 +20,7 @@ export default {
       "5": ["music/1.mp3", 4],
       "6": ["default_btn_pressed.png", 1],
       "12": ["panel/GameOverLayer.prefab", 5],
-      e7ME0lTvlNb4HX93TA0F1d: ["default_btn_pressed", 0, 1],
-      "41eopZwPxHZ4viv1Eku0uN": ["panel/LinkIconSpr.prefab", 5]
+      e7ME0lTvlNb4HX93TA0F1d: ["default_btn_pressed", 0, 1]
     },
     internal: {
       "7": ["materials/builtin-unlit.mtl", 3],

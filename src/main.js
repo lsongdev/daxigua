@@ -1,7 +1,7 @@
 import rawSettings from './engine/settings.js';
 import { normalizeSettings } from './engine/normalize-settings.js';
 import { createLoadingView } from './ui/loading.js';
-import { registerLegacyProject } from './legacy/project.js?v=20261206.9';
+import { registerLegacyProject } from './legacy/project.js?v=20261206.10';
 
 import { registerPWA } from './pwa.js';
 
@@ -16,15 +16,6 @@ function loadScript(url) {
 }
 
 const loading = createLoadingView();
-// Temporary compatibility boundary for legacy scene components.
-Object.assign(window, {
-  gameLoading: loading,
-  preloader: undefined,
-  adCompleteFlag: false,
-  resCompleteFlag: false,
-  adEndComplete: false,
-  resEndComplete: false
-});
 
 async function boot() {
   const settings = normalizeSettings(rawSettings);
@@ -54,7 +45,7 @@ async function boot() {
     collisionMatrix: settings.collisionMatrix
   }, () => {
     try {
-      const requireModule = registerLegacyProject();
+      registerLegacyProject();
       cc.loader.downloader._subpackages = settings.subpackages;
       cc.view.enableRetina(true);
       cc.view.resizeWithBrowserSize(true);
@@ -74,8 +65,12 @@ async function boot() {
       if (cc.sys.isBrowser && cc.sys.os === cc.sys.OS_ANDROID) {
         cc.macro.DOWNLOAD_MAX_CONCURRENT = 2;
       }
-      const canvas = document.getElementById('GameCanvas');
-      requireModule('MainManage').init(settings.launchScene, cc.sys.isBrowser, canvas.style.visibility);
+      cc.director.loadScene(settings.launchScene, error => {
+        if (error) {
+          console.error(error);
+          loading.fail();
+        }
+      });
     } catch (error) {
       console.error(error);
       loading.fail();
