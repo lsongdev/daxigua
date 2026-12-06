@@ -13,13 +13,15 @@ Run `npm test` and `npm run check` with Node.js 22.
 - `src/main.js`: browser and engine startup.
 - `src/engine/`: exported Creator settings and asset-reference normalization.
 - `src/ui/`: browser loading UI.
+- `src/game/`: shared game state, persistence and pure fruit rules.
+- `src/components/`: extracted Creator component registration adapters (data and input).
 - `src/legacy/project.js`: transitional game module registry; initialized after Cocos startup.
 - `js/cocos2d-js-min.js`, `res/`: original engine and assets.
 
 ## Migration plan
 
-1. Move browser startup and configuration to native ESM; preserve scene registration order.
-2. Extract game state, persistence and input rules into readable modules with tests.
+1. Done: browser startup and configuration moved to native ESM; scene registration order retained.
+2. Done: game state, persistence and input rules extracted; data and input components now have separate ESM files.
 3. Migrate Cocos components in dependency order (data/audio/pools, input, fruit/physics, UI), retaining class names, RF UUIDs and serialized fields.
 4. Remove unused legacy modules only after checking scene/prefab references and real gameplay.
 

@@ -1,3 +1,8 @@
+import { gameConfig, PlayerInfo } from '../game/state.js';
+import { highestFruitTop } from '../game/fruit-rules.js';
+import { registerDataManager } from '../components/data-manager.js';
+import { registerInputController } from '../components/input-controller.js';
+
 // Transitional Cocos Creator 2.x module registry. Keep RF UUIDs and entry order.
 export function registerLegacyProject() {
 window.__require = function e(t, n, o) {
@@ -313,121 +318,7 @@ window.__require = function e(t, n, o) {
   }, {
     "../Common/PoolManager": "PoolManager"
   }],
-  DataManager: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "fd2c5sUJdNElqycZdmzNC7g", "DataManager");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = cc._decorator,
-      i = a.ccclass,
-      r = a.property,
-      s = function () {
-        return function () {
-          this.isFirstPlay = !0, this.score = 0, this.highScore = 0, this.goldCount = 0, this.playLevel = 1, this.maxFruitId = 2, this.successful = !1, this.currentLevelInfo = null, this.playCount = 0, this.guideTime = 0
-        }
-      }(),
-      l = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.gameName = "DefaultName", t.playerData = null, t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          if (null != n.Instance && n.Instance !== this) n.Instance.destroy();
-          n.Instance = this;
-          this.Load()
-        }, t.prototype.SetguideTime = function () {
-          this.playerData.guideTime += 1, this.Save()
-        }, t.prototype.GetguideTime = function () {
-          return this.playerData.guideTime
-        }, t.prototype.SetLevel = function () {
-          this.playerData.playLevel += 1, this.Save()
-        }, t.prototype.GetLevel = function () {
-          return this.playerData.playLevel
-        }, t.prototype.GetCurrentLevelInfo = function () {
-          return this.playerData.currentLevelInfo
-        }, t.prototype.SetCurrentLevelInfo = function (e) {
-          this.playerData.currentLevelInfo = e, this.Save()
-        }, t.prototype.SetPlayerFirstPlay = function (e) {
-          this.playerData.isFirstPlay = e, this.Save()
-        }, t.prototype.GetFirstPlay = function () {
-          return this.playerData.isFirstPlay
-        }, t.prototype.SetPlayerGold = function (e) {
-          this.playerData.goldCount = e, this.Save()
-        }, t.prototype.GetPlayerGold = function () {
-          return this.playerData.goldCount
-        }, t.prototype.SetPlayerScore = function (e) {
-          this.playerData.score = e, this.Save()
-        }, t.prototype.GetPlayerScore = function () {
-          return this.playerData.score
-        }, t.prototype.SetPlayerHighScore = function (e) {
-          this.playerData.highScore = e, this.Save()
-        }, t.prototype.GetPlayerHighScore = function () {
-          return this.playerData.highScore
-        }, t.prototype.SetMaxFruitId = function (e) {
-          this.playerData.maxFruitId = e, this.Save()
-        }, t.prototype.getMaxFruitId = function () {
-          return this.playerData.maxFruitId
-        }, t.prototype.GetSuccessful = function () {
-          return this.playerData.successful
-        }, t.prototype.SetSuccessful = function (e) {
-          this.playerData.successful = e, this.Save()
-        }, t.prototype.GetPlayCount = function () {
-          return this.playerData.playCount
-        }, t.prototype.SetPlayCount = function () {
-          this.playerData.playCount += 1, this.Save()
-        }, t.prototype.ClearData = function () {
-          this.playerData.playLevel = 1, this.Save()
-        }, t.prototype.Load = function () {
-          var data = null;
-          try {
-            data = JSON.parse(cc.sys.localStorage.getItem(this.gameName + "playerData11"));
-          } catch (error) {
-            console.warn("Unable to read game data", error);
-          }
-          this.playerData = new s;
-          if (data && typeof data === "object" && !Array.isArray(data)) {
-            Object.keys(this.playerData).forEach(function (key) {
-              if (Object.prototype.hasOwnProperty.call(data, key)) this.playerData[key] = data[key];
-            }, this);
-          }
-        }, t.prototype.Save = function () {
-          try {
-            cc.sys.localStorage.setItem(this.gameName + "playerData11", JSON.stringify(this.playerData));
-          } catch (error) {
-            console.warn("Unable to save game data", error);
-          }
-        }, t.Instance = null, c([r], t.prototype, "gameName", void 0), t = n = c([i], t)
-      }(cc.Component);
-    n.default = l, cc._RF.pop()
-  }, {}],
+  DataManager: [registerDataManager, {}],
   DynamicLoad: [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "c6f04DncqhJIoWmE4UojNVj", "DynamicLoad");
@@ -1045,39 +936,10 @@ window.__require = function e(t, n, o) {
     "./GameManager": "GameManager",
     "./MainGameUi": "MainGameUi"
   }],
-  GameConfig: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "f0663sWtfNKCKOL+Hvnt0cI", "GameConfig");
-    var o = {
-      GameClubButton: null,
-      GameScene: null,
-      launchScene: null,
-      Bros: null,
-      caS: null,
-      MAIN_MENU_NUM: "Classic",
-      gameScore: 0,
-      standScore: 30,
-      GAME_OVER_BOOL: !0,
-      publicGameBool: !1,
-      ranLinkData: null,
-      recGameData: null,
-      InfoData: null,
-      endShow0: null,
-      endShow1: null,
-      endShow2: null,
-      endShow3: null,
-      infoGameName: null,
-      showText: null,
-      startText: null,
-      moreGameText: null,
-      playAgainText: null,
-      playNum: 0,
-      noTouchBool: !0,
-      returnRanNum: function (e, t) {
-        return e + Math.floor(Math.random() * (t - e + 1))
-      }
-    };
-    t.exports = o, cc._RF.pop()
+  GameConfig: [function (require, module) {
+    cc._RF.push(module, "f0663sWtfNKCKOL+Hvnt0cI", "GameConfig");
+    module.exports = gameConfig;
+    cc._RF.pop();
   }, {}],
   GameFunction: [function (e, t, n) {
     "use strict";
@@ -1167,11 +1029,7 @@ window.__require = function e(t, n, o) {
             }, 4), this.endOne++
           }
         }, t.prototype.findHighestFruit = function () {
-          for (var e = this.fruitNode.children[0].y, t = 1; t < this.fruitNode.children.length; t++) {
-            var n = this.fruitNode.children[t].y + this.fruitNode.children[t].width / 2;
-            e < n && (e = n)
-          }
-          return e
+          return highestFruitTop(this.fruitNode.children)
         }, t.prototype.createOneFruit = function (e) {
           var t = this,
             n = cc.instantiate(this.fruitPre);
@@ -1478,83 +1336,7 @@ window.__require = function e(t, n, o) {
   }, {
     GameConfig: "GameConfig"
   }],
-  InputController: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "2fb79pURUZExoy/hAOtHdvz", "InputController");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = e("./GameFunction"),
-      i = e("../common/PlayerInfo"),
-      r = e("../Common/PoolManager"),
-      s = e("../Common/Utils"),
-      l = cc._decorator,
-      u = l.ccclass,
-      d = l.property,
-      p = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.Rocker = null, t.stick = null, t.Max_r = 100, t.RockerJS = null, t.speed = 400, t.Arrow = null, t.knife = null, t.startPoint = null, t.touchPoint = null, t.endPoint = null, t.ddir = cc.v2(0, 0), t.isCut = !1, t.comboTime = 0, t.comboInterval = .4, t.comboNumber = 0, t.comboMaxNum = 7, t.createFruitCount = 0, t.istest = !1, t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this
-        }, t.prototype.start = function () {
-          this.openTouch(), this.RockerJS = this.Rocker.getComponent("Rocker")
-        }, t.prototype.update = function (e) { }, t.prototype.openTouch = function () {
-          this.node.on(cc.Node.EventType.TOUCH_START, this.onTouchStart, this), this.node.on(cc.Node.EventType.TOUCH_MOVE, this.onTouchMove, this), this.node.on(cc.Node.EventType.TOUCH_END, this.onTouchEnd, this), this.node.on(cc.Node.EventType.TOUCH_CANCEL, this.onTouchEnd, this)
-        }, t.prototype.onTouchStart = function (e) {
-          if (i.default.playerTouch && null != a.default.Instance.targetFruit) {
-            var t = this.node.convertToNodeSpaceAR(e.getLocation()).x,
-              n = a.default.Instance.targetFruit.y;
-            cc.tween(a.default.Instance.targetFruit).to(.1, {
-              position: cc.v2(t, n)
-            }).start()
-          }
-        }, t.prototype.onTouchMove = function (e) {
-          i.default.playerTouch && null != a.default.Instance.targetFruit && (a.default.Instance.targetFruit.x = this.node.convertToNodeSpaceAR(e.getLocation()).x)
-        }, t.prototype.onTouchEnd = function (e) {
-          var t = this;
-          i.default.playerTouch && null != a.default.Instance.targetFruit && (a.default.Instance.targetFruit.getComponent(cc.PhysicsCircleCollider).radius = a.default.Instance.targetFruit.height / 2, a.default.Instance.targetFruit.getComponent(cc.PhysicsCircleCollider).apply(), a.default.Instance.targetFruit.getComponent(cc.RigidBody).type = cc.RigidBodyType.Dynamic, a.default.Instance.targetFruit.getComponent(cc.RigidBody).linearVelocity = cc.v2(0, -800), a.default.Instance.targetFruit = null, this.scheduleOnce(function () {
-            i.default.GameUpdateCtrl && (0 == t.createFruitCount ? (a.default.Instance.createOneFruit(0), t.createFruitCount++) : 1 == t.createFruitCount ? (a.default.Instance.createOneFruit(0), t.createFruitCount++) : 2 == t.createFruitCount ? (a.default.Instance.createOneFruit(1), t.createFruitCount++) : 3 == t.createFruitCount ? (a.default.Instance.createOneFruit(2), t.createFruitCount++) : 4 == t.createFruitCount ? (a.default.Instance.createOneFruit(2), t.createFruitCount++) : 5 == t.createFruitCount ? (a.default.Instance.createOneFruit(3), t.createFruitCount++) : t.createFruitCount > 5 && (a.default.Instance.createOneFruit(s.default.RandomInteger(0, 5)), t.createFruitCount++))
-          }, .5))
-        }, t.prototype.closeTouch = function () {
-          this.node.off(cc.Node.EventType.TOUCH_START, this.onTouchStart, this), this.node.off(cc.Node.EventType.TOUCH_MOVE, this.onTouchMove, this), this.node.off(cc.Node.EventType.TOUCH_END, this.onTouchEnd, this), this.node.off(cc.Node.EventType.TOUCH_CANCEL, this.onTouchEnd, this)
-        }, t.prototype.addScore = function () {
-          var e = r.default.Spawn("addScore", cc.find("Canvas/downEffParent"));
-          e.position = cc.v2(0, 200), e.scale = 0, e.opacity = 255, e.children[1].getComponent(cc.Label).string = this.comboNumber.toString(), e.runAction(cc.sequence(cc.spawn(cc.scaleTo(.5, 1), cc.moveBy(.5, 0, 200)), cc.fadeOut(.5), cc.callFunc(function () {
-            r.default.Despawn("addScore", e)
-          })))
-        }, t.Instance = null, c([d(cc.Node)], t.prototype, "Rocker", void 0), c([d(cc.Node)], t.prototype, "stick", void 0), c([d], t.prototype, "Max_r", void 0), c([d(cc.Node)], t.prototype, "Arrow", void 0), c([d(cc.Node)], t.prototype, "knife", void 0), t = n = c([u], t)
-      }(cc.Component);
-    n.default = p, cc._RF.pop()
-  }, {
+  InputController: [registerInputController, {
     "../Common/PoolManager": "PoolManager",
     "../Common/Utils": "Utils",
     "../common/PlayerInfo": "PlayerInfo",
@@ -2227,16 +2009,11 @@ window.__require = function e(t, n, o) {
   }, {
     "../Common/PoolManager": "PoolManager"
   }],
-  PlayerInfo: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "ea489dPDU9OZYOr2dE1HqB7", "PlayerInfo"), Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var o = function () {
-      function e() { }
-      return e.playerTouch = !0, e.score = 0, e.knifeStatic = "Idle", e.knifeLR = 1, e.GameUpdateCtrl = !0, e.playNum = 0, e.tuoweiCtrl = !1, e.bgNumber = 0, e
-    }();
-    n.default = o, cc._RF.pop()
+  PlayerInfo: [function (require, module, exports) {
+    cc._RF.push(module, "ea489dPDU9OZYOr2dE1HqB7", "PlayerInfo");
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = PlayerInfo;
+    cc._RF.pop();
   }, {}],
   PoolManager: [function (e, t, n) {
     "use strict";
