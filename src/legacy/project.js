@@ -1,3 +1,5 @@
+// Transitional Cocos Creator 2.x module registry. Keep RF UUIDs and entry order.
+export function registerLegacyProject() {
 window.__require = function e(t, n, o) {
   function c(i, r) {
     if (!n[i]) {
@@ -4055,3 +4057,6 @@ window.__require = function e(t, n, o) {
   "startGameJs",
   "use_v2.1.x_cc.Action"
 ]);
+
+  return window.__require;
+}

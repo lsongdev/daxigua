@@ -1,4 +1,4 @@
-window._CCSettings = {
+export default {
   platform: "web-mobile",
   groupList: ["default", "bg", "ui", "wall", "fruit", "line", "downwall", ""],
   collisionMatrix: [
