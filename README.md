@@ -14,7 +14,7 @@ Run `npm test` and `npm run check` with Node.js 22.
 - `src/engine/`: exported Creator settings and asset-reference normalization.
 - `src/ui/`: browser loading UI.
 - `src/game/`: shared game state, persistence and pure fruit rules.
-- `src/components/`: extracted Creator component registration adapters (data and input).
+- `src/components/`: extracted Creator component registration adapters (data, input, audio, pools and resources).
 - `src/legacy/project.js`: transitional game module registry; initialized after Cocos startup.
 - `js/cocos2d-js-min.js`, `res/`: original engine and assets.
 
@@ -53,3 +53,7 @@ Removed 20 unused modules after checking all 11 exported JSON assets for compone
 - `gameOverJs`
 
 The effect helpers `AddScore`, `EffectSprite`, `RandomFly` and `SpriteManager` remain because `EffectCenter` references them. `Rocker` and `linkHttpIconJs` remain because serialized assets reference their UUIDs. No serialized assets or engine code were changed. The asset registration test guards against accidentally removing required Creator components in future migrations.
+
+## Manager migration
+
+AudioManager, PoolManager, DynamicLoad and SpriteManager are independent ESM components. Their original RF UUIDs, public method names and serialized fields remain unchanged. Audio playback ignores missing clips; pooled nodes are cleared when their owning scene manager is destroyed.

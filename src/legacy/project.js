@@ -1,3 +1,7 @@
+import { registerAudioManager } from '../components/audio-manager.js';
+import { registerPoolManager } from '../components/pool-manager.js';
+import { registerDynamicLoad } from '../components/dynamic-load.js';
+import { registerSpriteManager } from '../components/sprite-manager.js';
 import { gameConfig, PlayerInfo } from '../game/state.js';
 import { highestFruitTop } from '../game/fruit-rules.js';
 import { registerDataManager } from '../components/data-manager.js';
@@ -134,109 +138,9 @@ window.__require = function e(t, n, o) {
       }(cc.Component);
     n.default = l, cc._RF.pop()
   }, {}],
-  AudioManager: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "3db2d9MuTtO8JRQKnPm9kfu", "AudioManager");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = cc._decorator,
-      i = a.ccclass,
-      r = a.property,
-      s = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.audioClip = [], t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this
-        }, t.prototype.Play = function (e, t, n) {
-          cc.audioEngine.play(this.audioClip[e], t, n)
-        }, t.prototype.StopAll = function () {
-          cc.audioEngine.stopAllEffects()
-        }, t.Instance = null, c([r({
-          type: cc.AudioClip
-        })], t.prototype, "audioClip", void 0), t = n = c([i], t)
-      }(cc.Component);
-    n.default = s, cc._RF.pop()
-  }, {}],
+  AudioManager: [registerAudioManager, {}],
   DataManager: [registerDataManager, {}],
-  DynamicLoad: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "c6f04DncqhJIoWmE4UojNVj", "DynamicLoad");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = cc._decorator,
-      i = a.ccclass,
-      r = a.property,
-      s = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.adsbutton = [], t.adsbutton2 = [], t.caidia = [], t.fllows = [], t.fruit = [], t.guozhiZ = [], t.guozhiL = [], t.fruitL = [], t.TGColors = [], t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this
-        }, t.prototype.start = function () {
-          this.TGColors.push("f43df7", "ef4126", "6ff814", "32cdf9", "fff02c", "f43df7", "fb4626", "6ff814", "50f7f0", "fff02c")
-        }, t.Instance = null, c([r(cc.SpriteFrame)], t.prototype, "adsbutton", void 0), c([r(cc.SpriteFrame)], t.prototype, "adsbutton2", void 0), c([r(cc.SpriteFrame)], t.prototype, "caidia", void 0), c([r(cc.SpriteFrame)], t.prototype, "fllows", void 0), c([r(cc.SpriteFrame)], t.prototype, "fruit", void 0), c([r(cc.SpriteFrame)], t.prototype, "guozhiZ", void 0), c([r(cc.SpriteFrame)], t.prototype, "guozhiL", void 0), c([r(cc.SpriteFrame)], t.prototype, "fruitL", void 0), t = n = c([i], t)
-      }(cc.Component);
-    n.default = s, cc._RF.pop()
-  }, {}],
+  DynamicLoad: [registerDynamicLoad, {}],
   EffectCenter: [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "e94b9uwJsJB94QZmqCRpyTe", "EffectCenter");
@@ -1677,78 +1581,7 @@ window.__require = function e(t, n, o) {
     exports.default = PlayerInfo;
     cc._RF.pop();
   }, {}],
-  PoolManager: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "42678O0bOREZKAMjCljpxI3", "PoolManager");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = cc._decorator,
-      i = a.ccclass,
-      r = a.property,
-      s = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.allPrefab = [], t.allPrefabMap = null, t.poolMap = null, t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this, this.allPrefabMap = new Map, this.poolMap = new Map;
-          for (var e = 0; e < this.allPrefab.length; e++) {
-            this.allPrefabMap.set(this.allPrefab[e].name, this.allPrefab[e]), cc.log(this.allPrefab[e].name);
-            var t = new cc.NodePool;
-            this.poolMap.set(this.allPrefab[e].name, t)
-          }
-        }, t.Spawn = function (e, t) {
-          if (void 0 === t && (t = null), !n.Instance.poolMap.has(e)) return cc.warn("no prefab named " + e), null;
-          var o = n.Instance.poolMap.get(e);
-          if (o.size() > 0) {
-            var c = o.get();
-            return null != t && (c.parent = t), c
-          }
-          var a = cc.instantiate(n.Instance.allPrefabMap.get(e));
-          return null != t && (a.parent = t), a
-        }, t.Despawn = function (e, t) {
-          if (!n.Instance.poolMap.has(e)) return cc.log("\u56de\u6536\u5931\u8d25,\u8282\u70b9\u540d : " + e), null;
-          n.Instance.poolMap.get(e).put(t)
-        }, t.GetPrefab = function (e) {
-          return n.Instance.allPrefabMap.has(e) ? n.Instance.allPrefabMap.get(e) : null
-        }, t.Preload = function (e, t) {
-          if (!n.Instance.poolMap.has(e)) return null;
-          for (var o = n.Instance.poolMap.get(e), c = 0; c < t; c++) {
-            var a = cc.instantiate(n.Instance.allPrefabMap.get(e));
-            o.put(a)
-          }
-        }, t.Instance = null, c([r([cc.Prefab])], t.prototype, "allPrefab", void 0), t = n = c([i], t)
-      }(cc.Component);
-    n.default = s, cc._RF.pop()
-  }, {}],
+  PoolManager: [registerPoolManager, {}],
   RandomFly: [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "a801awRcfxIuaFIGRbzJh/6", "RandomFly");
@@ -1908,64 +1741,7 @@ window.__require = function e(t, n, o) {
       }(cc.Component);
     n.default = s, cc._RF.pop()
   }, {}],
-  SpriteManager: [function (e, t, n) {
-    "use strict";
-    cc._RF.push(t, "4aec9V8qWdDa5TaF3chhmaO", "SpriteManager");
-    var o = this && this.__extends || function () {
-      var e = function (t, n) {
-        return (e = Object.setPrototypeOf || {
-          __proto__: []
-        }
-          instanceof Array && function (e, t) {
-            e.__proto__ = t
-          } || function (e, t) {
-            for (var n in t) t.hasOwnProperty(n) && (e[n] = t[n])
-          })(t, n)
-      };
-      return function (t, n) {
-        function o() {
-          this.constructor = t
-        }
-        e(t, n), t.prototype = null === n ? Object.create(n) : (o.prototype = n.prototype, new o)
-      }
-    }(),
-      c = this && this.__decorate || function (e, t, n, o) {
-        var c, a = arguments.length,
-          i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
-        if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, n, o);
-        else
-          for (var r = e.length - 1; r >= 0; r--)(c = e[r]) && (i = (a < 3 ? c(i) : a > 3 ? c(t, n, i) : c(t, n)) || i);
-        return a > 3 && i && Object.defineProperty(t, n, i), i
-      };
-    Object.defineProperty(n, "__esModule", {
-      value: !0
-    });
-    var a = cc._decorator,
-      i = a.ccclass,
-      r = a.property,
-      s = function (e) {
-        function t() {
-          var t = null !== e && e.apply(this, arguments) || this;
-          return t.atlas = [], t.allSpriteFrame = [], t.atlasMap = null, t.spriteFrameMap = null, t
-        }
-        var n;
-        return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this, this.atlasMap = new Map;
-          for (var e = 0; e < this.atlas.length; e++) {
-            var t = this.atlas[e].name.split(".", 1);
-            this.atlasMap.set(t[0], this.atlas[e])
-          }
-          this.spriteFrameMap = new Map;
-          for (e = 0; e < this.allSpriteFrame.length; e++) {
-            var o = this.allSpriteFrame[e].name.split(".", 1);
-            this.spriteFrameMap.set(o[0], this.allSpriteFrame[e])
-          }
-        }, t.prototype.GetSpriteFrame = function (e) {
-          return this.spriteFrameMap.has(e) ? this.spriteFrameMap.get(e) : null
-        }, t.Instance = null, c([r(cc.SpriteAtlas)], t.prototype, "atlas", void 0), c([r(cc.SpriteFrame)], t.prototype, "allSpriteFrame", void 0), t = n = c([i], t)
-      }(cc.Component);
-    n.default = s, cc._RF.pop()
-  }, {}],
+  SpriteManager: [registerSpriteManager, {}],
   Utils: [function (e, t, n) {
     "use strict";
     cc._RF.push(t, "f3369tYECpPVJGWDo7sIHaO", "Utils"), Object.defineProperty(n, "__esModule", {

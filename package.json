@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/main.js && node --check src/legacy/project.js && node --check src/components/data-manager.js && node --check src/components/input-controller.js"
+    "check": "find src -name '*.js' -exec node --check {} \\;"
   }
 }
