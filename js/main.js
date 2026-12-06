@@ -1,5 +1,3 @@
-var loadingBool = true;
-var loadingNum = 0;
 window.boot = function () {
   var settings = window._CCSettings;
   window._CCSettings = undefined;
@@ -57,59 +55,12 @@ window.boot = function () {
   }
 
   function setLoadingDisplay() {
-    // Loading splash scene
-    var splash = document.getElementById('splash');
-    // var progressBar = splash.querySelector('.progress-bar span');
-
-
-
-    cc.loader.onProgress = function (completedCount, totalCount, item) {
-
-      loadData.completedCount = completedCount;
-      loadData.totalCount = totalCount;
-
-      if (loadingBool) {
-        var loadintT = document.getElementById("loadingText")
-      }
-      var percent = 100 * completedCount / totalCount;
-      if (loadingBool && loadingNum >= 1 && totalCount > 1) {
-        if (percent.toFixed(0) >= 100) {
-          loadintT.innerHTML = 'loading......100' + '%';
-          setTimeout(function () {
-            loadingBool = false;
-            loadintT.remove();
-          }, 0.1 * 1000);
-          clearInterval(timer);
-        }
-      }
-      loadingNum++;
-      // if(loadingBool){
-      // 	var loadintT = document.getElementById("loadingText")
-      // }
-      // var percent = 100 * completedCount / totalCount;
-      // if(loadingBool && loadingNum >= 1){
-      // 	   console.log("dskpi",loadingNum);
-      // 	   loadintT.innerHTML = 'loading......' + parseInt(percent)  + '%';
-      // 	   if(percent.toFixed(0) >= 100){
-
-      // 		   loadingBool = false;
-      // 		   loadintT.remove();
-      // 	   }
-      // }
-      // loadingNum ++;
-
-      // var percent = 100 * completedCount / totalCount;
-      // if (progressBar) {
-      // progressBar.style.width = percent.toFixed(2) + '%';
-      // }
-
-
+    cc.loader.onProgress = function (completedCount, totalCount) {
+      window.gameLoading.progress(completedCount, totalCount);
     };
-    splash.style.display = 'block';
-    // progressBar.style.width = '0%';
-
     cc.director.once(cc.Director.EVENT_AFTER_SCENE_LAUNCH, function () {
-      splash.style.display = 'none';
+      cc.loader.onProgress = null;
+      window.gameLoading.ready();
     });
   }
 
@@ -151,14 +102,13 @@ window.boot = function () {
 
     var launchScene = settings.launchScene;
     var canvas = document.getElementById('GameCanvas');
-    var launchScene = settings.launchScene;
     var MainManger = __require("MainManage");
     MainManger.init(launchScene, cc.sys.isBrowser, canvas.style.visibility);
   };
 
   // jsList
   var jsList = settings.jsList;
-  var bundledScript = 'js/project.js';
+  var bundledScript = 'js/project.js?v=20261206';
   if (jsList) {
     jsList = jsList.map(function (x) {
       return 'src/' + x;

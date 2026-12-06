@@ -1,142 +1,96 @@
+* {
+    box-sizing: border-box;
+}
+
 html {
-    -ms-touch-action: none;
-}
-
-body {
-    max-width: 480px;
-    margin: auto;
-    display: flex;
-    justify-content: center;
-}
-
-.canvasDiv {
-    text-align: center;
-    display: flex;
-    justify-content: center;
-}
-
-body,
-canvas,
-div {
-    display: block;
-    outline: none;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-    user-select: none;
-    -moz-user-select: none;
-    -webkit-user-select: none;
-    -ms-user-select: none;
-    -khtml-user-select: none;
-    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-}
-
-/* Remove spin of input type number */
-
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    /* display: none; <- Crashes Chrome on hover */
-    -webkit-appearance: none;
-    margin: 0;
-    /* <-- Apparently some margin are still there even though it's hidden */
-}
-
-body {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    padding: 0;
-    border: 0;
-    margin: 0;
-    cursor: default;
-    color: #888;
-    background-color: #333;
-    text-align: center;
-    font-family: Helvetica, Verdana, Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    /* fix bug: https://github.com/cocos-creator/2d-tasks/issues/791 */
-    /* overflow cannot be applied in Cocos2dGameContainer, 
-  otherwise child elements will be hidden when Cocos2dGameContainer rotated 90 deg */
     overflow: hidden;
+    overscroll-behavior: none;
+    background: #333;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+             env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #888;
+    font-family: Helvetica, Verdana, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#canvasDiv {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 #Cocos2dGameContainer {
     position: absolute;
+    top: 0;
+    left: 0;
     margin: 0;
-    left: 0px;
-    top: 0px;
-    display: -webkit-box;
-    -webkit-box-orient: horizontal;
-    -webkit-box-align: center;
-    -webkit-box-pack: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 canvas {
-    background-color: rgba(0, 0, 0, 0);
+    display: block;
+    background-color: transparent;
+    touch-action: none;
 }
 
-a:link,
-a:visited {
-    color: #666;
-}
-
-a:active,
-a:hover {
-    color: #666;
-}
-
-p.header {
-    font-size: small;
-}
-
-p.footer {
-    font-size: x-small;
+canvas:focus:not(:focus-visible) {
+    outline: none;
 }
 
 #splash {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #ffffff url(./res/singleColor.png) no-repeat center;
-    background-size: 100%;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fff url(./res/singleColor.png) no-repeat center / 100%;
+    color: #b66b00;
+    text-align: center;
+    font-size: 16px;
 }
 
-.progress-bar {
-    background-color: #1a1a1a;
-    position: absolute;
-    left: 25%;
-    top: 80%;
-    height: 15px;
-    padding: 5px;
-    width: 50%;
-    /*margin: 0 -175px;         */
-    border-radius: 5px;
-    box-shadow: 0 1px 5px #000 inset, 0 1px 0 #444;
+#splash img {
+    object-fit: contain;
 }
 
-.progress-bar span {
-    display: block;
-    height: 100%;
-    border-radius: 3px;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset;
-    transition: width .4s ease-in-out;
-    background-color: #34c2e3;
+#splash.failed img,
+[hidden] {
+    display: none !important;
 }
 
-.stripes span {
-    background-size: 30px 30px;
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, .15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .15) 50%, rgba(255, 255, 255, .15) 75%, transparent 75%, transparent);
-    animation: animate-stripes 1s linear infinite;
-}
-
-@keyframes animate-stripes {
-    0% {
-        background-position: 0 0;
-    }
-    100% {
-        background-position: 60px 0;
-    }
+#retry {
+    padding: 8px 18px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }

@@ -358,9 +358,11 @@ window.__require = function e(t, n, o) {
         }
         var n;
         return o(t, e), n = t, t.prototype.onLoad = function () {
-          null != n.Instance && n.Instance.destroy(), n.Instance = this, n.Instance.playerData = JSON.parse(cc.sys.localStorage.getItem(this.gameName + "playerData11")), null == this.playerData && (this.playerData = new s, this.playerData.isFirstPlay = !0, this.playerData.score = 0, this.playerData.highScore = 0, this.playerData.goldCount = 0, this.playerData.playCount = 0, n.Instance.Save())
+          if (null != n.Instance && n.Instance !== this) n.Instance.destroy();
+          n.Instance = this;
+          this.Load()
         }, t.prototype.SetguideTime = function () {
-          this.playerData.guideTime += 1, this.Save
+          this.playerData.guideTime += 1, this.Save()
         }, t.prototype.GetguideTime = function () {
           return this.playerData.guideTime
         }, t.prototype.SetLevel = function () {
@@ -402,9 +404,24 @@ window.__require = function e(t, n, o) {
         }, t.prototype.ClearData = function () {
           this.playerData.playLevel = 1, this.Save()
         }, t.prototype.Load = function () {
-          n.Instance.playerData = JSON.parse(cc.sys.localStorage.getItem(this.gameName + "playerData11"))
+          var data = null;
+          try {
+            data = JSON.parse(cc.sys.localStorage.getItem(this.gameName + "playerData11"));
+          } catch (error) {
+            console.warn("Unable to read game data", error);
+          }
+          this.playerData = new s;
+          if (data && typeof data === "object" && !Array.isArray(data)) {
+            Object.keys(this.playerData).forEach(function (key) {
+              if (Object.prototype.hasOwnProperty.call(data, key)) this.playerData[key] = data[key];
+            }, this);
+          }
         }, t.prototype.Save = function () {
-          cc.sys.localStorage.setItem(this.gameName + "playerData11", JSON.stringify(n.Instance.playerData))
+          try {
+            cc.sys.localStorage.setItem(this.gameName + "playerData11", JSON.stringify(this.playerData));
+          } catch (error) {
+            console.warn("Unable to save game data", error);
+          }
         }, t.Instance = null, c([r], t.prototype, "gameName", void 0), t = n = c([i], t)
       }(cc.Component);
     n.default = l, cc._RF.pop()
@@ -1427,13 +1444,16 @@ window.__require = function e(t, n, o) {
         }),
         c(o, "sendOne", function () {
           var t = a.launchScene, n = a.Bros;
-          cc.director.loadScene(t, null, function () {
-            if (n) {
-              "";
-              var e = document.getElementById("GameDiv");
-              e && (e.style.backgroundImage = "")
+          cc.director.loadScene(t, function (error) {
+            if (error) {
+              console.error(error);
+              if (window.gameLoading) window.gameLoading.fail();
+              return;
             }
-            cc.loader.onProgress = null
+            if (n) {
+              var e = document.getElementById("GameDiv");
+              if (e) e.style.backgroundImage = "";
+            }
           })
         }),
         c(o, "returnLanguage", function () {
